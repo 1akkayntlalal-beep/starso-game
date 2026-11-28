@@ -6,21 +6,16 @@
   <title>STARSO GAME</title>
   <script src="https://telegram.org"></script>
   <style>
-    :root {
-      --bg: #131418; --card: #1c1e24; --card2: #252832;
-      --red: #ff2a3c; --gold: #ffc837; --green: #2ee58d;
-      --text: #fff; --muted: #8e929f;
-    }
+    :root { --bg: #131418; --card: #1c1e24; --card2: #252832; --red: #ff2a3c; --gold: #ffc837; --green: #2ee58d; --text: #fff; --muted: #8e929f; }
     * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
-    body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; padding-bottom: 92px; overflow-x: hidden; }
-    #splash { position: fixed; inset: 0; background: radial-gradient(circle, #282a30 0%, #131418 100%); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 9999; transition: 0.4s; }
-    #splash.hide { opacity: 0; visibility: hidden; }
-    .logo-big { text-align: center; font-family: 'Arial Black', Impact, sans-serif; animation: pulse 1.5s infinite; }
+    body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; padding-bottom: 95px; overflow-x: hidden; }
+    #splash { position: fixed; inset: 0; background: radial-gradient(circle, #282a30 0%, #131418 100%); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 9999; animation: autoHideSplash 0.4s ease 1.2s forwards; }
+    @keyframes autoHideSplash { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+    .logo-big { text-align: center; font-family: 'Arial Black', Impact, sans-serif; }
     .logo-big .s1 { font-size: 46px; color: var(--red); display: block; line-height: 1; text-shadow: 0 4px 20px rgba(255,42,60,0.5); }
     .logo-big .s2 { font-size: 38px; color: #111; -webkit-text-stroke: 2px var(--red); display: block; letter-spacing: 3px; }
     .splash-tag { position: absolute; bottom: 24px; color: var(--muted); font-size: 14px; }
-    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
-    header { position: sticky; top: 0; z-index: 100; background: rgba(19, 20, 24, 0.94); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    header { position: sticky; top: 0; z-index: 100; background: rgba(19, 20, 24, 0.95); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); }
     .brand-mini { display: flex; align-items: center; gap: 8px; cursor: pointer; }
     .brand-title { font-family: 'Arial Black', sans-serif; font-size: 14px; line-height: 0.95; }
     .brand-title span:first-child { color: var(--red); display: block; }
@@ -32,9 +27,8 @@
     .btn-topup { background: linear-gradient(135deg, var(--red), #ff5263); border: none; color: #fff; font-weight: 700; font-size: 13px; padding: 7px 13px; border-radius: 20px; cursor: pointer; }
     .avatar-btn { width: 34px; height: 34px; border-radius: 50%; background: var(--card2); border: 2px solid var(--red); overflow: hidden; cursor: pointer; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; }
     .avatar-btn img { width: 100%; height: 100%; object-fit: cover; }
-    .screen { display: none; padding: 14px; animation: fadeIn 0.2s ease; }
+    .screen { display: none; padding: 14px; max-width: 680px; margin: 0 auto; }
     .screen.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
     .promo-slider { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-bottom: 14px; }
     .promo-slider::-webkit-scrollbar { display: none; }
     .promo-card { min-width: 100%; scroll-snap-align: center; background: linear-gradient(135deg, #2b1419 0%, #1c1e24 100%); border: 1px solid rgba(255, 42, 60, 0.45); border-radius: 16px; padding: 15px; display: flex; justify-content: space-between; align-items: center; }
@@ -46,14 +40,13 @@
     .live-strip { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; overflow: hidden; }
     .live-tag { background: rgba(46,229,141,0.15); color: var(--green); font-size: 11px; font-weight: 800; padding: 6px 8px; border-radius: 8px; white-space: nowrap; }
     .live-items { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
-    .live-items::-webkit-scrollbar { display: none; }
     .live-chip { background: var(--card); border: 1px solid rgba(255,255,255,0.06); padding: 6px 10px; border-radius: 10px; font-size: 12px; white-space: nowrap; }
     .sec-title { font-size: 18px; font-weight: 800; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
     .games-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .game-card { position: relative; height: 115px; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; cursor: pointer; border: 1px solid rgba(255,255,255,0.08); }
+    .game-card { position: relative; height: 110px; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; cursor: pointer; border: 1px solid rgba(255,255,255,0.08); }
     .game-card:active { transform: scale(0.97); }
     .game-online { align-self: flex-start; background: rgba(0,0,0,0.45); padding: 3px 8px; border-radius: 12px; font-size: 11px; font-weight: 700; display: flex; align-items: center; gap: 4px; }
-    .game-icon { position: absolute; right: 10px; top: 22px; font-size: 44px; }
+    .game-icon { position: absolute; right: 10px; top: 20px; font-size: 42px; }
     .game-name { font-size: 16px; font-weight: 800; z-index: 2; }
     .g-dice { background: linear-gradient(135deg, #8b1e2b, #2b1318); }
     .g-slots { background: linear-gradient(135deg, #7c3aed, #24153d); }
@@ -75,27 +68,20 @@
     .mine-cell.safe { background: rgba(46,229,141,0.18); border-color: var(--green); }
     .mine-cell.boom { background: rgba(255,42,60,0.25); border-color: var(--red); }
     .toast { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); background: #22252e; border: 1px solid var(--red); color: #fff; padding: 10px 16px; border-radius: 14px; font-size: 13px; font-weight: 700; z-index: 9000; display: none; box-shadow: 0 8px 24px rgba(0,0,0,0.6); text-align: center; max-width: 90%; }
-    nav.bottom-nav { position: fixed; bottom: 12px; left: 14px; right: 14px; z-index: 100; background: rgba(28, 30, 36, 0.96); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.08); border-radius: 28px; display: flex; justify-content: space-around; padding: 6px; }
+    nav.bottom-nav { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); width: calc(100% - 28px); max-width: 650px; z-index: 500; background: rgba(28, 30, 36, 0.97); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.12); border-radius: 28px; display: flex; justify-content: space-around; padding: 6px; box-shadow: 0 8px 25px rgba(0,0,0,0.6); }
     .nav-item { position: relative; flex: 1; text-align: center; padding: 10px 6px; border-radius: 22px; font-weight: 700; font-size: 14px; color: var(--muted); cursor: pointer; }
     .nav-item.active { background: var(--card2); color: #fff; }
     .free-pill { position: absolute; top: -8px; left: 50%; transform: translateX(-50%); background: var(--gold); color: #111; font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 8px; }
-    @keyframes autoHideSplash { to { opacity: 0; visibility: hidden; pointer-events: none; } }
   </style>
 </head>
 <body>
   <div id="toast" class="toast"></div>
+  <div id="splash"><div class="logo-big"><span class="s1">STARSO</span><span class="s2">GAME</span></div><div class="splash-tag">@starsogame</div></div>
 
-  <!-- Заставка -->
-  <div id="splash" style="animation: autoHideSplash 0.4s ease 1.4s forwards;">
-    <div class="logo-big"><span class="s1">STARSO</span><span class="s2">GAME</span></div>
-    <div class="splash-tag">@starsogame</div>
-  </div>
-
-  <!-- Шапка -->
   <header>
     <div class="brand-mini" onclick="openScreen('games')">
       <div class="brand-title"><span>STARSO</span><span>GAME</span></div>
-      <div class="online-pill"><span class="dot"></span><span id="online-count">148</span></div>
+      <div class="online-pill"><span class="dot"></span><span>148</span></div>
     </div>
     <div class="header-right">
       <div class="bal-box">⭐ <span id="user-bal">0</span></div>
@@ -104,123 +90,60 @@
     </div>
   </header>
 
-  <!-- 1. ГЛАВНЫЙ ЭКРАН: ИГРЫ -->
   <div id="screen-games" class="screen active">
     <div class="promo-slider">
       <div class="promo-card" id="pack-1">
-        <div>
-          <span class="promo-badge" data-i18n="one_time">РАЗОВАЯ АКЦИЯ</span>
-          <h3>1 000 ⭐ за 700 ⭐</h3>
-          <p data-i18n="pack1_desc">Выгода +300 звёзд на баланс</p>
-        </div>
-        <button class="promo-buy" onclick="buyPromoPack(1)">700 ⭐</button>
-      </div>
-      <div class="promo-card gold" id="pack-2">
-        <div>
-          <span class="promo-badge" data-i18n="one_time">РАЗОВАЯ АКЦИЯ</span>
-          <h3>1 500 ⭐ за 1 000 ⭐</h3>
-          <p data-i18n="pack2_desc">Выгода +500 звёзд на баланс</p>
-        </div>
-        <button class="promo-buy" onclick="buyPromoPack(2)">1 000 ⭐</button>
-      </div>
-    </div>
+РАЗОВАЯ АКЦИЯ1 000 ⭐ за 700 ⭐Выгода +300 звёзд на баланс
+700 ⭐
 
-    <div class="live-strip">
-      <div class="live-tag" data-i18n="live_out">LIVE ВЫВОДЫ</div>
-      <div class="live-items" id="live-withdrawals">
-        <div class="live-chip">🎁 @otkazano • <b>500 ⭐</b></div>
-        <div class="live-chip">🎁 @apect • <b>1 200 ⭐</b></div>
-        <div class="live-chip">🎁 @bogolub • <b>300 ⭐</b></div>
-      </div>
-    </div>
 
+РАЗОВАЯ АКЦИЯ1 500 ⭐ за 1 000 ⭐Выгода +500 звёзд на баланс
+1 000 ⭐
+
+LIVE ВЫВОДЫ
+
+🎁 @otkazano • 500 ⭐
+🎁 @apect • 1 200 ⭐
+🎁 @bogolub • 300 ⭐
     <div class="sec-title"><span data-i18n="games_title">Игры</span></div>
     <div class="games-grid">
-      <div class="game-card g-dice" onclick="openGame('dice')">
-        <div class="game-online"><span class="dot"></span> 42</div>
-        <div class="game-icon">🎲</div>
-        <div class="game-name" data-i18n="g_dice">Кубик</div>
-      </div>
-      <div class="game-card g-slots" onclick="openGame('slots')">
-        <div class="game-online"><span class="dot"></span> 67</div>
-        <div class="game-icon">🎰</div>
-        <div class="game-name" data-i18n="g_slots">Слоты</div>
-      </div>
-      <div class="game-card g-basket" onclick="openGame('basket')">
-        <div class="game-online"><span class="dot"></span> 29</div>
-        <div class="game-icon">🏀</div>
-        <div class="game-name" data-i18n="g_basket">Баскетбол</div>
-      </div>
-      <div class="game-card g-flip" onclick="openGame('flip')">
-        <div class="game-online"><span class="dot"></span> 54</div>
-        <div class="game-icon">🪙</div>
-        <div class="game-name" data-i18n="g_flip">Монетка</div>
-      </div>
-      <div class="game-card g-crash" onclick="openGame('crash')">
-        <div class="game-online"><span class="dot"></span> 118</div>
-        <div class="game-icon">🚀</div>
-        <div class="game-name" data-i18n="g_crash">Краш</div>
-      </div>
-      <div class="game-card g-roulette" onclick="openGame('roulette')">
-        <div class="game-online"><span class="dot"></span> 38</div>
-        <div class="game-icon">🎡</div>
-        <div class="game-name" data-i18n="g_roulette">Рулетка</div>
-      </div>
-      <div class="game-card g-mines" onclick="openGame('mines')">
-        <div class="game-online"><span class="dot"></span> 73</div>
-        <div class="game-icon">💣</div>
-        <div class="game-name" data-i18n="g_mines">Мины</div>
-      </div>
-      <div class="game-card g-cases" onclick="openScreen('cases')">
-        <div class="game-online"><span class="dot"></span> 95</div>
-        <div class="game-icon">🎁</div>
-        <div class="game-name" data-i18n="g_cases">Кейсы</div>
-      </div>
+      <div class="game-card g-dice" onclick="openGame('dice')"><div class="game-online"><span class="dot"></span> 42</div><div class="game-icon">🎲</div><div class="game-name" data-i18n="g_dice">Кубик</div></div>
+      <div class="game-card g-slots" onclick="openGame('slots')"><div class="game-online"><span class="dot"></span> 67</div><div class="game-icon">🎰</div><div class="game-name" data-i18n="g_slots">Слоты</div></div>
+      <div class="game-card g-basket" onclick="openGame('basket')"><div class="game-online"><span class="dot"></span> 29</div><div class="game-icon">🏀</div><div class="game-name" data-i18n="g_basket">Баскетбол</div></div>
+      <div class="game-card g-flip" onclick="openGame('flip')"><div class="game-online"><span class="dot"></span> 54</div><div class="game-icon">🪙</div><div class="game-name" data-i18n="g_flip">Монетка</div></div>
+      <div class="game-card g-crash" onclick="openGame('crash')"><div class="game-online"><span class="dot"></span> 118</div><div class="game-icon">🚀</div><div class="game-name" data-i18n="g_crash">Краш</div></div>
+      <div class="game-card g-roulette" onclick="openGame('roulette')"><div class="game-online"><span class="dot"></span> 38</div><div class="game-icon">🎡</div><div class="game-name" data-i18n="g_roulette">Рулетка</div></div>
+      <div class="game-card g-mines" onclick="openGame('mines')"><div class="game-online"><span class="dot"></span> 73</div><div class="game-icon">💣</div><div class="game-name" data-i18n="g_mines">Мины</div></div>
+      <div class="game-card g-cases" onclick="openScreen('cases')"><div class="game-online"><span class="dot"></span> 95</div><div class="game-icon">🎁</div><div class="game-name" data-i18n="g_cases">Кейсы</div></div>
     </div>
   </div>
 
-  <!-- 2. ЭКРАН ИГРЫ (ВНУТРЕННИЙ) -->
   <div id="screen-play" class="screen">
-    <div class="sec-title">
-      <span id="play-title">Игра</span>
-      <button class="btn-secondary" onclick="openScreen('games')" data-i18n="back">← Назад</button>
-    </div>
+    <div class="sec-title"><span id="play-title">Игра</span><button class="btn-secondary" onclick="openScreen('games')" data-i18n="back">← Назад</button></div>
     <div id="play-area" class="box"></div>
   </div>
 
-  <!-- 3. КЕЙСЫ -->
   <div id="screen-cases" class="screen">
     <div class="sec-title"><span data-i18n="nav_cases">Кейсы</span></div>
     <div id="cases-list"></div>
   </div>
 
-  <!-- 4. БОНУСЫ -->
   <div id="screen-bonus" class="screen">
     <div class="sec-title"><span data-i18n="nav_bonus">Бонусы</span></div>
     <div class="box" style="text-align:center;">
       <div style="font-size:48px; margin-bottom:8px;">🎁</div>
       <h3 data-i18n="daily_title">Ежедневный бонус</h3>
       <p style="color:var(--muted); font-size:13px; margin:6px 0 14px;" data-i18n="daily_desc">Забирай бесплатные звёзды каждые 24 часа!</p>
-      <button class="btn-primary" id="btn-claim-daily" onclick="claimDaily()" data-i18n="claim_btn">Забрать бонус</button>
+      <button class="btn-primary" onclick="claimDaily()" data-i18n="claim_btn">Забрать бонус</button>
     </div>
   </div>
 
-  <!-- 5. ПОПОЛНИТЬ -->
   <div id="screen-topup" class="screen">
-    <div class="sec-title">
-      <span data-i18n="topup_title">Пополнить баланс</span>
-      <button class="btn-secondary" onclick="openScreen('games')">✕</button>
-    </div>
+    <div class="sec-title"><span data-i18n="topup_title">Пополнить баланс</span><button class="btn-secondary" onclick="openScreen('games')">✕</button></div>
     <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:8px; margin-bottom:14px;">
-      <div class="box" style="text-align:center; margin:0; cursor:pointer;" onclick="showToast(t('soon'))">
-        <div style="font-size:26px;">💎</div><div style="font-weight:800; font-size:13px; margin-top:4px;">GRAM</div>
-      </div>
-      <div class="box" style="text-align:center; margin:0; border-color:var(--red); cursor:pointer;">
-        <div style="font-size:26px;">⭐</div><div style="font-weight:800; font-size:13px; margin-top:4px;">Stars</div>
-      </div>
-      <div class="box" style="text-align:center; margin:0; cursor:pointer;" onclick="showToast(t('soon'))">
-        <div style="font-size:26px;">🎁</div><div style="font-weight:800; font-size:13px; margin-top:4px;" data-i18n="by_gift">Подарком</div>
-      </div>
+      <div class="box" style="text-align:center; margin:0; cursor:pointer;" onclick="showToast(t('soon'))"><div style="font-size:26px;">💎</div><div style="font-weight:800; font-size:13px; margin-top:4px;">GRAM</div></div>
+      <div class="box" style="text-align:center; margin:0; border-color:var(--red); cursor:pointer;"><div style="font-size:26px;">⭐</div><div style="font-weight:800; font-size:13px; margin-top:4px;">Stars</div></div>
+      <div class="box" style="text-align:center; margin:0; cursor:pointer;" onclick="showToast(t('soon'))"><div style="font-size:26px;">🎁</div><div style="font-weight:800; font-size:13px; margin-top:4px;" data-i18n="by_gift">Подарком</div></div>
     </div>
     <div class="box">
       <p style="color:var(--muted); font-size:13px; margin-bottom:6px;" data-i18n="topup_sum">Сумма пополнения (⭐)</p>
@@ -235,12 +158,8 @@
     </div>
   </div>
 
-  <!-- 6. ВЫВЕСТИ -->
   <div id="screen-withdraw" class="screen">
-    <div class="sec-title">
-      <span data-i18n="wd_title">Вывод подарками</span>
-      <button class="btn-secondary" onclick="openScreen('profile')">✕</button>
-    </div>
+    <div class="sec-title"><span data-i18n="wd_title">Вывод подарками</span><button class="btn-secondary" onclick="openScreen('profile')">✕</button></div>
     <div class="box">
       <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
         <div style="font-size:28px;">⭐</div>
@@ -259,12 +178,8 @@
     </div>
   </div>
 
-  <!-- 7. ПРОФИЛЬ -->
   <div id="screen-profile" class="screen">
-    <div class="sec-title">
-      <span data-i18n="profile_title">Профиль</span>
-      <button class="btn-secondary" onclick="toggleLang()" id="lang-btn">🌐 RU / EN</button>
-    </div>
+    <div class="sec-title"><span data-i18n="profile_title">Профиль</span><button class="btn-secondary" onclick="toggleLang()">🌐 RU / EN</button></div>
     <div class="box" style="text-align:center;">
       <div id="prof-name" style="font-size:18px; font-weight:800; margin-bottom:4px;">Player</div>
       <div style="color:var(--muted); font-size:13px;" data-i18n="bal_label">Баланс</div>
@@ -274,7 +189,6 @@
         <button class="btn-secondary" onclick="openScreen('withdraw')" data-i18n="withdraw">Вывести</button>
       </div>
     </div>
-
     <div class="box">
       <h4 style="margin-bottom:8px;">🎁 <span data-i18n="promo_title">Промокод</span></h4>
       <div style="display:flex; gap:8px;">
@@ -282,29 +196,19 @@
         <button class="btn-primary" style="width:auto; margin:0; padding:0 18px;" onclick="activatePromo()" data-i18n="activate">Активировать</button>
       </div>
     </div>
+    <div class="box"><h4 style="margin-bottom:8px;">🏆 <span data-i18n="best_item">Лучший предмет</span></h4><div id="best-item-box" style="color:var(--muted); font-size:13px;" data-i18n="no_items">Пока нет предметов</div></div>
+    <div class="box"><h4 style="margin-bottom:8px;">🎒 <span data-i18n="inventory">Инвентарь</span></h4><div id="inventory-grid" style="display:grid; grid-template-columns: repeat(3, 1fr); gap:8px;"></div></div>
+  </div>
 
-    <div class="box">
-      <h4 style="margin-bottom:8px;">🏆 <span data-i18n="best_item">Лучший предмет</span></h4>
-      <div id="best-item-box" style="color:var(--muted); font-size:13px;" data-i18n="no_items">Пока нет предметов</div>
-    </div>
-
-    <div class="box">
-🎒 Инвентарь
-
-
-Игры
-
-Бесплатно
-Кейсы
-
-Бонусы
+  <nav class="bottom-nav">
+    <div class="nav-item active" id="nav-games" onclick="openScreen('games')" data-i18n="nav_games">Игры</div>
+    <div class="nav-item" id="nav-cases" onclick="openScreen('cases')"><span class="free-pill" data-i18n="free_badge">Бесплатно</span><span data-i18n="nav_cases">Кейсы</span></div>
+    <div class="nav-item" id="nav-bonus" onclick="openScreen('bonus')" data-i18n="nav_bonus">Бонусы</div>
+  </nav>
   <script>
     const tg = window.Telegram.WebApp;
     tg.expand();
-    const userTg = tg.initDataUnsafe?.user || { id: 1780243484, first_name: "Player", username: "player" };
-
-    // СЮДА ВСТАВИМ ССЫЛКУ НА ТВОЙ ХОСТИНГ НА ШАГЕ 3 (пока работает локальный режим + отправка в бот)
-    const API_URL = "";
+    const userTg = (tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : { id: 1780243484, first_name: "Player", username: "player" };
 
     let state = {
       lang: "ru",
@@ -334,8 +238,7 @@
         wd_btn: "Вывести подарками", profile_title: "Профиль", bal_label: "Баланс",
         withdraw: "Вывести", promo_title: "Промокод", activate: "Активировать",
         best_item: "Лучший предмет", no_items: "Пока нет предметов", inventory: "Инвентарь",
-        play_btn: "Играть", bet_label: "Ставка (⭐)", free_case: "Бесплатный кейс (раз в 24ч)",
-        open_free: "Открыть бесплатно", open_for: "Открыть за"
+        play_btn: "Играть", bet_label: "Ставка (⭐)", open_free: "Открыть бесплатно", open_for: "Открыть за"
       },
       en: {
         topup: "Deposit", one_time: "ONE-TIME OFFER", pack1_desc: "+300 bonus stars to balance",
@@ -352,8 +255,7 @@
         wd_btn: "Withdraw Gifts", profile_title: "Profile", bal_label: "Balance",
         withdraw: "Withdraw", promo_title: "Promo Code", activate: "Activate",
         best_item: "Best Item", no_items: "No items yet", inventory: "Inventory",
-        play_btn: "Play", bet_label: "Bet (⭐)", free_case: "Free Case (every 24h)",
-        open_free: "Open for Free", open_for: "Open for"
+        play_btn: "Play", bet_label: "Bet (⭐)", open_free: "Open for Free", open_for: "Open for"
       }
     };
 
@@ -372,7 +274,7 @@
 
     function toggleLang() {
       state.lang = state.lang === "ru" ? "en" : "ru";
-      document.querySelectorAll("[data-i18n]").forEach(el => {
+      document.querySelectorAll("[data-i18n]").forEach(function(el) {
         const k = el.getAttribute("data-i18n");
         if (DICT[state.lang][k]) el.textContent = DICT[state.lang][k];
       });
@@ -384,7 +286,7 @@
       el.textContent = msg;
       el.style.display = "block";
       clearTimeout(window._toastT);
-      window._toastT = setTimeout(() => el.style.display = "none", 2600);
+      window._toastT = setTimeout(function() { el.style.display = "none"; }, 2600);
     }
 
     function saveLocal() {
@@ -395,11 +297,11 @@
     function loadLocal() {
       const raw = localStorage.getItem("starso_" + userTg.id);
       if (raw) Object.assign(state, JSON.parse(raw));
-      document.getElementById("prof-name").textContent = userTg.username ? "@" + userTg.username : userTg.first_name;
+      document.getElementById("prof-name").textContent = userTg.username ? ("@" + userTg.username) : userTg.first_name;
       if (userTg.photo_url) {
-        document.getElementById("user-avatar").innerHTML = `<img src="${userTg.photo_url}">`;
+        document.getElementById("user-avatar").innerHTML = '<img src="' + userTg.photo_url + '">';
       } else {
-        document.getElementById("user-avatar").textContent = (userTg.first_name || "S")[0].toUpperCase();
+        document.getElementById("user-avatar").textContent = (userTg.first_name || "S").toUpperCase();
       }
       updateUI();
       renderCases();
@@ -412,42 +314,41 @@
       if (state.usedPacks.includes(2)) document.getElementById("pack-2").style.display = "none";
 
       if (state.bestItem) {
-        document.getElementById("best-item-box").innerHTML = `<div style="display:flex;align-items:center;gap:10px;color:#fff;"><span style="font-size:32px;">${state.bestItem.icon}</span><div><b>${state.bestItem.name}</b><div style="color:var(--gold);font-weight:800;">${state.bestItem.val} ⭐</div></div></div>`;
+        document.getElementById("best-item-box").innerHTML = '<div style="display:flex;align-items:center;gap:10px;color:#fff;"><span style="font-size:32px;">' + state.bestItem.icon + '</span><div><b>' + state.bestItem.name + '</b><div style="color:var(--gold);font-weight:800;">' + state.bestItem.val + ' ⭐</div></div></div>';
       }
 
       const invGrid = document.getElementById("inventory-grid");
       if (!state.inventory.length) {
-        invGrid.innerHTML = `<div style="grid-column:1/-1;color:var(--muted);font-size:13px;">${t('no_items')}</div>`;
+        invGrid.innerHTML = '<div style="grid-column:1/-1;color:var(--muted);font-size:13px;">' + t('no_items') + '</div>';
       } else {
-        invGrid.innerHTML = state.inventory.map((item, idx) => `
-          <div style="background:var(--card2);border-radius:12px;padding:10px;text-align:center;">
-            <div style="font-size:28px;">${item.icon}</div>
-            <div style="font-size:12px;font-weight:700;margin:4px 0;">${item.val} ⭐</div>
-            <button onclick="sellItem(${idx})" style="background:var(--red);border:none;color:#fff;font-size:11px;font-weight:700;padding:4px 8px;border-radius:8px;cursor:pointer;">Продать</button>
-          </div>
-        `).join("");
+        invGrid.innerHTML = state.inventory.map(function(item, idx) {
+          return '<div style="background:var(--card2);border-radius:12px;padding:10px;text-align:center;">' +
+            '<div style="font-size:28px;">' + item.icon + '</div>' +
+            '<div style="font-size:12px;font-weight:700;margin:4px 0;">' + item.val + ' ⭐</div>' +
+            '<button onclick="sellItem(' + idx + ')" style="background:var(--red);border:none;color:#fff;font-size:11px;font-weight:700;padding:4px 8px;border-radius:8px;cursor:pointer;">Продать</button>' +
+          '</div>';
+        }).join("");
       }
     }
 
     function openScreen(name) {
-      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
-      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+      document.querySelectorAll(".screen").forEach(function(s) { s.classList.remove("active"); });
+      document.querySelectorAll(".nav-item").forEach(function(n) { n.classList.remove("active"); });
       const scr = document.getElementById("screen-" + name);
       if (scr) scr.classList.add("active");
       const nav = document.getElementById("nav-" + name);
       if (nav) nav.classList.add("active");
+      window.scrollTo(0, 0);
     }
 
-    // Акционные паки (1000 за 700 и 1500 за 1000 — одноразовые)
     function buyPromoPack(packId) {
       if (state.usedPacks.includes(packId)) return showToast("Акция уже использована!");
       const pay = packId === 1 ? 700 : 1000;
       const get = packId === 1 ? 1000 : 1500;
-      tg.sendData(JSON.stringify({ action: "promo_pack", pack: packId, pay, get }));
-      showToast(`Счёт на ${pay} ⭐ отправлен в бота! После оплаты придёт ${get} ⭐`);
+      tg.sendData(JSON.stringify({ action: "promo_pack", pack: packId, pay: pay, get: get }));
+      showToast("Счёт на " + pay + " ⭐ отправлен в бота! После оплаты придёт " + get + " ⭐");
     }
 
-    // Пополнение
     function addTopup(v) {
       const inp = document.getElementById("topup-input");
       inp.value = (parseInt(inp.value) || 0) + v;
@@ -456,27 +357,25 @@
       const sum = parseInt(document.getElementById("topup-input").value) || 0;
       if (sum < 1) return showToast("Укажи сумму!");
       tg.sendData(JSON.stringify({ action: "topup", amount: sum }));
-      showToast(`Счёт на ${sum} ⭐ выставлен в боте!`);
+      showToast("Счёт на " + sum + " ⭐ выставлен в боте!");
     }
 
-    // Вывод подарками
     function pickWdGift(price, el) {
       state.wdGiftPrice = price;
-      document.querySelectorAll("#wd-gifts-row .chip").forEach(c => c.classList.remove("active"));
+      document.querySelectorAll("#wd-gifts-row .chip").forEach(function(c) { c.classList.remove("active"); });
       el.classList.add("active");
     }
     function requestWithdraw() {
       const sum = parseInt(document.getElementById("wd-input").value) || 0;
-      if (sum < state.wdGiftPrice) return showToast(`Минимум ${state.wdGiftPrice} ⭐!`);
+      if (sum < state.wdGiftPrice) return showToast("Минимум " + state.wdGiftPrice + " ⭐!");
       if (state.balance < sum) return showToast("Не хватает звёзд на балансе!");
       state.balance -= sum;
       saveLocal();
       tg.sendData(JSON.stringify({ action: "withdraw", amount: sum, gift_price: state.wdGiftPrice }));
-      showToast(`Заявка на вывод ${sum} ⭐ подарками отправлена!`);
+      showToast("Заявка на вывод " + sum + " ⭐ подарками отправлена!");
     }
 
-// Промокоды (starsogame -> 333, secret -> 222)
-function activatePromo() {
+    function activatePromo() {
 const code = document.getElementById("promo-code-input").value.trim().toLowerCase();
 if (!code) return;
 if (state.usedPromos.includes(code)) return showToast("Промокод уже активирован!");
@@ -486,31 +385,36 @@ state.usedPromos.push(code);
 state.balance += rewards[code];
 saveLocal();
 document.getElementById("promo-code-input").value = "";
-showToast(Промокод активирован! +${rewards[code]} ⭐);
+showToast("Промокод активирован! +" + rewards[code] + " ⭐");
 }
-// Ежедневный бонус
 function claimDaily() {
 const now = Math.floor(Date.now() / 1000);
 if (now - state.lastDaily < 86400) {
 const rem = 86400 - (now - state.lastDaily);
-return showToast(Уже получено! Жди ещё ${Math.floor(rem / 3600)}ч ${Math.floor((rem % 3600) / 60)}м);
+return showToast("Уже получено! Жди ещё " + Math.floor(rem / 3600) + "ч " + Math.floor((rem % 3600) / 60) + "м");
 }
 state.lastDaily = now;
 state.balance += 15;
 saveLocal();
 showToast("Получен ежедневный бонус +15 ⭐!");
 }
-// Кейсы
 function renderCases() {
 const list = document.getElementById("cases-list");
-list.innerHTML = CASES_DATA.map(c => {
+list.innerHTML = CASES_DATA.map(function(c) {
 const name = state.lang === "ru" ? c.nameRu : c.nameEn;
-const btnText = c.price === 0 ? t("open_free") : ${t("open_for")} ${c.price} ⭐;
-return <div class="box" style="display:flex;justify-content:space-between;align-items:center;"> <div style="display:flex;align-items:center;gap:12px;"> <div style="font-size:38px;">${c.icon}</div> <div> <b>${name}</b> <div style="font-size:12px;color:var(--muted);">${c.loot.map(x => x.icon + " " + x.val + "⭐").join(" • ")}</div> </div> </div> <button class="btn-primary" style="width:auto;margin:0;padding:10px 14px;font-size:13px;" onclick="openCase('${c.id}')">${btnText}</button> </div>;
+const btnText = c.price === 0 ? t("open_free") : (t("open_for") + " " + c.price + " ⭐");
+const lootStr = c.loot.map(function(x) { return x.icon + " " + x.val + "⭐"; }).join(" • ");
+return '' +
+'' +
+'' + c.icon + '' +
+'' + name + '' + lootStr + '' +
+'' +
+'' + btnText + '' +
+'';
 }).join("");
 }
 function openCase(id) {
-const c = CASES_DATA.find(x => x.id === id);
+const c = CASES_DATA.find(function(x) { return x.id === id; });
 if (!c) return;
 const now = Math.floor(Date.now() / 1000);
 if (c.price === 0) {
@@ -524,43 +428,43 @@ const drop = c.loot[Math.floor(Math.random() * c.loot.length)];
 state.inventory.push(drop);
 if (!state.bestItem || drop.val > state.bestItem.val) state.bestItem = drop;
 saveLocal();
-showToast(Выпало: ${drop.icon} ${drop.name} (${drop.val} ⭐)!);
+showToast("Выпало: " + drop.icon + " " + drop.name + " (" + drop.val + " ⭐)!");
 }
 function sellItem(idx) {
 const item = state.inventory.splice(idx, 1)[0];
 if (item) {
 state.balance += item.val;
 saveLocal();
-showToast(Продано за ${item.val} ⭐!);
+showToast("Продано за " + item.val + " ⭐!");
 }
 }
-// Игры
 let crashTimer = null, crashMult = 1.0, crashBet = 0, minesState = null;
 function openGame(type) {
 clearInterval(crashTimer);
+crashTimer = null;
 openScreen("play");
 const titles = { dice: "🎲 " + t("g_dice"), slots: "🎰 " + t("g_slots"), basket: "🏀 " + t("g_basket"), flip: "🪙 " + t("g_flip"), crash: "🚀 " + t("g_crash"), roulette: "🎡 " + t("g_roulette"), mines: "💣 " + t("g_mines") };
 document.getElementById("play-title").textContent = titles[type] || "Game";
 const area = document.getElementById("play-area");
-const betControls = `
-${t("bet_label")}
-10 ⭐
-50 ⭐
-100 ⭐
-500 ⭐
-
-`;
+const betControls = '' + t("bet_label") + '' +
+'' +
+'' +
+'10 ⭐' +
+'50 ⭐' +
+'100 ⭐' +
+'500 ⭐' +
+'';
 if (type === "dice" || type === "slots" || type === "basket") {
 const icons = { dice: "🎲", slots: "🎰", basket: "🏀" };
-area.innerHTML = <div id="game-res" style="font-size:56px;text-align:center;margin:16px 0;">${icons[type]}</div>${betControls}<button class="btn-primary" onclick="playInstant('${type}')">${t("play_btn")}</button>;
+area.innerHTML = '' + icons[type] + '' + betControls + '' + t("play_btn") + '';
 } else if (type === "flip") {
-area.innerHTML = <div id="game-res" style="font-size:56px;text-align:center;margin:16px 0;">🪙</div>${betControls}<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button class="btn-primary" onclick="playFlip('heads')">Орёл (x1.9)</button><button class="btn-primary" onclick="playFlip('tails')">Решка (x1.9)</button></div>;
+area.innerHTML = '🪙' + betControls + 'Орёл (x1.9)Решка (x1.9)';
 } else if (type === "roulette") {
-area.innerHTML = <div id="game-res" style="font-size:52px;text-align:center;margin:16px 0;">🎡</div>${betControls}<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;"><button class="btn-primary" style="background:#d92638;" onclick="playRoulette('red')">🔴 x2</button><button class="btn-primary" style="background:#2b2e38;" onclick="playRoulette('black')">⚫ x2</button><button class="btn-primary" style="background:#16a34a;" onclick="playRoulette('zero')">🟢 x14</button></div>;
+area.innerHTML = '🎡' + betControls + '🔴 x2⚫ x2🟢 x14';
 } else if (type === "crash") {
-area.innerHTML = <div style="text-align:center;padding:20px 0;"><div style="font-size:44px;">🚀</div><div id="crash-x" style="font-size:38px;font-weight:900;color:var(--green);">1.00x</div></div>${betControls}<button class="btn-primary" id="crash-btn" onclick="startCrash()">Запустить ракету</button>;
+area.innerHTML = '🚀1.00x' + betControls + 'Запустить ракету';
 } else if (type === "mines") {
-area.innerHTML = <div id="mines-box"></div>${betControls}<button class="btn-primary" onclick="startMines()">Начать игру (3 мины)</button>;
+area.innerHTML = '' + betControls + 'Начать игру (3 мины)';
 }
 }
 function takeBet() {
@@ -579,10 +483,10 @@ if (win) {
 const p = Math.floor(b * mult);
 state.balance += p; saveLocal();
 document.getElementById("game-res").textContent = "🎉 +" + p + " ⭐";
-showToast(Победа! +${p} ⭐);
+showToast("Победа! +" + p + " ⭐");
 } else {
 document.getElementById("game-res").textContent = "💨 Мимо";
-showToast(Не повезло (-${b} ⭐));
+showToast("Не повезло (-" + b + " ⭐)");
 }
 }
 function playFlip(side) {
@@ -591,10 +495,10 @@ if (Math.random() < 0.48) {
 const p = Math.floor(b * 1.9);
 state.balance += p; saveLocal();
 document.getElementById("game-res").textContent = "🪙 +" + p + " ⭐";
-showToast(Угадал! +${p} ⭐);
+showToast("Угадал! +" + p + " ⭐");
 } else {
 document.getElementById("game-res").textContent = "❌ Мимо";
-showToast(Не угадал (-${b} ⭐));
+showToast("Не угадал (-" + b + " ⭐)");
 }
 }
 function playRoulette(color) {
@@ -605,10 +509,10 @@ if (out === color) {
 const p = b * (out === "zero" ? 14 : 2);
 state.balance += p; saveLocal();
 document.getElementById("game-res").textContent = "🎉 +" + p + " ⭐";
-showToast(Выпал твой сектор! +${p} ⭐);
+showToast("Выпал твой сектор! +" + p + " ⭐");
 } else {
 document.getElementById("game-res").textContent = out === "red" ? "🔴" : (out === "black" ? "⚫" : "🟢");
-showToast(Выпал другой цвет (-${b} ⭐));
+showToast("Выпал другой цвет (-" + b + " ⭐)");
 }
 }
 function startCrash() {
@@ -617,7 +521,7 @@ clearInterval(crashTimer); crashTimer = null;
 const win = Math.floor(crashBet * crashMult);
 state.balance += win; saveLocal();
 document.getElementById("crash-btn").textContent = "Запустить ракету";
-return showToast(Успел забрать ${win} ⭐ (x${crashMult.toFixed(2)})!);
+return showToast("Успел забрать " + win + " ⭐ (x" + crashMult.toFixed(2) + ")!");
 }
 const b = takeBet(); if (!b) return;
 crashBet = b; crashMult = 1.0;
@@ -625,10 +529,10 @@ const boomAt = Math.random() < 0.1 ? 1.05 : +(1.15 + Math.random() * 4.5).toFixe
 const xEl = document.getElementById("crash-x");
 const btn = document.getElementById("crash-btn");
 xEl.style.color = "var(--green)";
-crashTimer = setInterval(() => {
+crashTimer = setInterval(function() {
 crashMult = +(crashMult + 0.07).toFixed(2);
 xEl.textContent = crashMult.toFixed(2) + "x";
-btn.textContent = Забрать ${Math.floor(crashBet * crashMult)} ⭐;
+btn.textContent = "Забрать " + Math.floor(crashBet * crashMult) + " ⭐";
 if (crashMult >= boomAt) {
 clearInterval(crashTimer); crashTimer = null;
 xEl.style.color = "var(--red)";
@@ -642,23 +546,23 @@ function startMines() {
 const b = takeBet(); if (!b) return;
 const mines = new Set();
 while (mines.size < 3) mines.add(Math.floor(Math.random() * 9));
-minesState = { bet: b, mines, opened: new Set(), over: false };
+minesState = { bet: b, mines: mines, opened: new Set(), over: false };
 renderMines();
 }
 function renderMines() {
 const mults = [1.25, 1.65, 2.25, 3.2, 4.8, 7.5];
 const hits = minesState.opened.size;
 const curWin = hits ? Math.floor(minesState.bet * mults[hits - 1]) : 0;
-let html = <div class="mines-grid">;
+let html = '';
 for (let i = 0; i < 9; i++) {
 let cls = "mine-cell", txt = "❓";
 if (minesState.opened.has(i)) { cls += " safe"; txt = "⭐"; }
 else if (minesState.over && minesState.mines.has(i)) { cls += " boom"; txt = "💣"; }
-html += <div class="${cls}" onclick="pickMine(${i})">${txt}</div>;
+html += '' + txt + '';
 }
-html += </div>;
+html += '';
 if (!minesState.over && hits > 0) {
-html += <button class="btn-primary" style="background:var(--green);color:#111;" onclick="cashoutMines(${curWin})">Забрать ${curWin} ⭐</button>;
+html += 'Забрать ' + curWin + ' ⭐';
 }
 document.getElementById("mines-box").innerHTML = html;
 }
@@ -674,12 +578,10 @@ function cashoutMines(win) {
 minesState.over = true;
 state.balance += win; saveLocal();
 renderMines();
-showToast(`Забрал ${win} ⭐!`);
+showToast("Забрал " + win + " ⭐!");
 }
-window.addEventListener("load", () => {
+window.addEventListener("load", function() {
 loadLocal();
-setTimeout(() => document.getElementById("splash").classList.add("hide"), 1300);
 });
-  </script>
-</body>
-</html>
+
+
