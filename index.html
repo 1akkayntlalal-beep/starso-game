@@ -308,9 +308,33 @@
       clearTimeout(window._toastT);
       window._toastT = setTimeout(function() { el.style.display = "none"; }, 2600);
     }
+        const API_BASE = "https://bot-hosting.cloud";
+
+    function apiCall(payload, cb) {
+      payload.uid = userTg.id;
+      payload.username = userTg.username || "";
+      fetch(API_BASE, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      })
+      .then(function(r) { return r.json(); })
+      .then(function(res) { if (cb) cb(res); })
+      .catch(function() {});
+    }
+
     function saveLocal() {
       localStorage.setItem("starso_" + userTg.id, JSON.stringify(state));
       updateUI();
+      apiCall({
+        action: "update_state",
+        balance: state.balance,
+        usedPromos: state.usedPromos,
+        inventory: state.inventory,
+        bestItem: state.bestItem,
+        lastFreeCase: state.lastFreeCase,
+        lastDaily: state.lastDaily
+      });
     }
 
     function loadLocal() {
@@ -324,6 +348,21 @@
       }
       updateUI();
       renderCases();
+
+      apiCall({ action: "sync" }, function(res) {
+        if (res && res.ok) {
+          state.balance = res.balance;
+          state.usedPromos = res.usedPromos || [];
+          state.usedPacks = res.usedPacks || [];
+          state.inventory = res.inventory || [];
+          state.bestItem = res.bestItem || null;
+          state.lastFreeCase = res.lastFreeCase || 0;
+          state.lastDaily = res.lastDaily || 0;
+          localStorage.setItem("starso_" + userTg.id, JSON.stringify(state));
+          updateUI();
+          renderCases();
+        }
+      });
     }
 
     function updateUI() {
@@ -364,8 +403,14 @@
       if (state.usedPacks.includes(packId)) return showToast("Акция уже использована!");
       const pay = packId === 1 ? 700 : 1000;
       const get = packId === 1 ? 1000 : 1500;
-      tg.sendData(JSON.stringify({ action: "promo_pack", pack: packId, pay: pay, get: get }));
-      showToast("Счёт на " + pay + " ⭐ отправлен в бота!");
+      apiCall({ action: "promo_pack", pack: packId }, function(res) {
+        if (res && res.ok) {
+          showToast("Счёт на " + pay + " ⭐ пришёл в бота! После оплаты получишь " + get + " ⭐");
+          setTimeout(function() { if (tg.close) tg.close(); }, 700);
+        } else {
+          showToast("Ошибка отправки счёта!");
+        }
+      });
     }
 
     function addTopup(v) {
@@ -376,8 +421,14 @@
     function payStars() {
       const sum = parseInt(document.getElementById("topup-input").value) || 0;
       if (sum < 1) return showToast("Укажи сумму!");
-      tg.sendData(JSON.stringify({ action: "topup", amount: sum }));
-      showToast("Счёт на " + sum + " ⭐ выставлен в боте!");
+      apiCall({ action: "topup", amount: sum }, function(res) {
+        if (res && res.ok) {
+          showToast("Счёт на " + sum + " ⭐ отправлен в бота!");
+          setTimeout(function() { if (tg.close) tg.close(); }, 700);
+        } else {
+          showToast("Ошибка выставления счёта!");
+        }
+      });
     }
 
     function pickWdGift(price, el) {
@@ -390,10 +441,16 @@
       const sum = parseInt(document.getElementById("wd-input").value) || 0;
       if (sum < state.wdGiftPrice) return showToast("Минимум " + state.wdGiftPrice + " ⭐!");
       if (state.balance < sum) return showToast("Не хватает звёзд на балансе!");
-      state.balance -= sum;
-      saveLocal();
-      tg.sendData(JSON.stringify({ action: "withdraw", amount: sum, gift_price: state.wdGiftPrice }));
-      showToast("Заявка на вывод " + sum + " ⭐ отправлена!");
+      apiCall({ action: "withdraw", amount: sum, gift_price: state.wdGiftPrice }, function(res) {
+        if (res && res.ok) {
+          state.balance = res.balance;
+          localStorage.setItem("starso_" + userTg.id, JSON.stringify(state));
+          updateUI();
+          showToast("Подарки на " + sum + " ⭐ успешно отправлены!");
+        } else {
+          showToast((res && res.error) ? res.error : "Ошибка вывода!");
+        }
+      });
     }
 
     function activatePromo() {
@@ -420,7 +477,6 @@
       saveLocal();
       showToast("Получен ежедневный бонус +15 ⭐!");
     }
-
     function renderCases() {
       const list = document.getElementById("cases-list");
       if (!list) return;
