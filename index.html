@@ -128,15 +128,47 @@
       <div class="live-items" id="live-feed" style="display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; flex:1;"></div>
     </div>
     <div class="sec-title"><span data-i18n="games_title">Игры</span></div>
-    <div class="games-grid">
-      <div class="game-card g-dice" onclick="openGame('dice')"><div class="game-online"><span class="dot"></span> 42</div><div class="game-icon">🎲</div><div class="game-name" data-i18n="g_dice">Кубик</div></div>
-      <div class="game-card g-slots" onclick="openGame('slots')"><div class="game-online"><span class="dot"></span> 67</div><div class="game-icon">🎰</div><div class="game-name" data-i18n="g_slots">Слоты</div></div>
-      <div class="game-card g-basket" onclick="openGame('basket')"><div class="game-online"><span class="dot"></span> 29</div><div class="game-icon">🏀</div><div class="game-name" data-i18n="g_basket">Баскетбол</div></div>
-      <div class="game-card g-flip" onclick="openGame('flip')"><div class="game-online"><span class="dot"></span> 54</div><div class="game-icon">🪙</div><div class="game-name" data-i18n="g_flip">Монетка</div></div>
-      <div class="game-card g-crash" onclick="openGame('crash')"><div class="game-online"><span class="dot"></span> 118</div><div class="game-icon">🚀</div><div class="game-name" data-i18n="g_crash">Краш</div></div>
-      <div class="game-card g-roulette" onclick="openGame('roulette')"><div class="game-online"><span class="dot"></span> 38</div><div class="game-icon">🎡</div><div class="game-name" data-i18n="g_roulette">Рулетка</div></div>
-      <div class="game-card g-mines" onclick="openGame('mines')"><div class="game-online"><span class="dot"></span> 73</div><div class="game-icon">💣</div><div class="game-name" data-i18n="g_mines">Мины</div></div>
-      <div class="game-card g-cases" onclick="openScreen('cases')"><div class="game-online"><span class="dot"></span> 95</div><div class="game-icon">🎁</div><div class="game-name" data-i18n="g_cases">Кейсы</div></div>
+        <div class="games-grid">
+      <div class="game-card g-dice" onclick="openGame('dice')">
+        <div class="game-online"><span class="dot"></span> 42</div>
+        <div class="game-icon"><svg viewBox="0 0 64 64" width="48" height="48"><rect x="10" y="10" width="44" height="44" rx="10" fill="#fff"/><circle cx="22" cy="22" r="4" fill="#ff2a3c"/><circle cx="42" cy="22" r="4" fill="#ff2a3c"/><circle cx="32" cy="32" r="4" fill="#ff2a3c"/><circle cx="22" cy="42" r="4" fill="#ff2a3c"/><circle cx="42" cy="42" r="4" fill="#ff2a3c"/></svg></div>
+        <div class="game-name" data-i18n="g_dice">Кубик</div>
+      </div>
+      <div class="game-card g-slots" onclick="openGame('slots')">
+        <div class="game-online"><span class="dot"></span> 67</div>
+        <div class="game-icon"><svg viewBox="0 0 64 64" width="48" height="48"><rect x="8" y="16" width="48" height="32" rx="8" fill="#1e1b4b" stroke="#fbbf24" stroke-width="3"/><text x="14" y="38" fill="#fbbf24" font-family="Arial Black" font-size="16">777</text></svg></div>
+        <div class="game-name" data-i18n="g_slots">Слоты</div>
+      </div>
+      <div class="game-card g-basket" onclick="openGame('basket')">
+        <div class="game-online"><span class="dot"></span> 29</div>
+        <div class="game-icon"><svg viewBox="0 0 64 64" width="48" height="48"><circle cx="32" cy="32" r="22" fill="#f97316" stroke="#fff" stroke-width="2"/><path d="M10 32h44M32 10v44M16 16c10 10 10 22 0 32M48 16c-10 10-10 22 0 32" fill="none" stroke="#7c2d12" stroke-width="2.5"/></svg></div>
+        <div class="game-name" data-i18n="g_basket">Баскетбол</div>
+      </div>
+      <div class="game-card g-flip" onclick="openGame('flip')">
+        <div class="game-online"><span class="dot"></span> 54</div>
+        <div class="game-icon"><svg viewBox="0 0 64 64" width="48" height="48"><circle cx="32" cy="32" r="22" fill="#fbbf24" stroke="#fef08a" stroke-width="3"/><path d="M32 18l4 9 10 1.5-7 7 1.7 10-8.7-4.6-8.7 4.6 1.7-10-7-7 10-1.5z" fill="#fff"/></svg></div>
+        <div class="game-name" data-i18n="g_flip">Монетка</div>
+      </div>
+      <div class="game-card g-crash" onclick="openGame('crash')">
+        <div class="game-online"><span class="dot"></span> 118</div>
+        <div class="game-icon"><svg viewBox="0 0 64 64" width="48" height="48"><path d="M44 12c-10 2-18 10-22 20l10 10c10-4 18-12 20-22l-8-8z" fill="#fff"/><circle cx="37" cy="25" r="4" fill="#ff2a3c"/><path d="M18 38l-6 14 14-6-8-8z" fill="#fbbf24"/></svg></div>
+        <div class="game-name" data-i18n="g_crash">Краш</div>
+      </div>
+      <div class="game-card g-roulette" onclick="openGame('roulette')">
+        <div class="game-online"><span class="dot"></span> 38</div>
+        <div class="game-icon"><svg viewBox="0 0 64 64" width="48" height="48"><circle cx="32" cy="32" r="22" fill="#111" stroke="#34d399" stroke-width="4"/><circle cx="32" cy="32" r="12" fill="#ff2a3c"/><circle cx="32" cy="32" r="5" fill="#fbbf24"/></svg></div>
+        <div class="game-name" data-i18n="g_roulette">Рулетка</div>
+      </div>
+      <div class="game-card g-mines" onclick="openGame('mines')">
+        <div class="game-online"><span class="dot"></span> 73</div>
+        <div class="game-icon"><svg viewBox="0 0 64 64" width="48" height="48"><circle cx="32" cy="36" r="16" fill="#1e1b4b" stroke="#818cf8" stroke-width="2.5"/><path d="M32 20v-6l6-4" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="10" r="3" fill="#ff2a3c"/></svg></div>
+        <div class="game-name" data-i18n="g_mines">Мины</div>
+      </div>
+      <div class="game-card g-cases" onclick="openScreen('cases')">
+        <div class="game-online"><span class="dot"></span> 95</div>
+        <div class="game-icon"><svg viewBox="0 0 64 64" width="48" height="48"><rect x="12" y="24" width="40" height="28" rx="6" fill="#f59e0b"/><rect x="10" y="18" width="44" height="8" rx="3" fill="#fef08a"/><rect x="29" y="18" width="6" height="34" fill="#ff2a3c"/></svg></div>
+        <div class="game-name" data-i18n="g_cases">Кейсы</div>
+      </div>
     </div>
   </div>
 
@@ -163,9 +195,9 @@
   <div id="screen-topup" class="screen">
     <div class="sec-title"><span data-i18n="topup_title">Пополнить баланс</span><button class="btn-secondary" onclick="openScreen('games')">✕</button></div>
     <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:8px; margin-bottom:14px;">
-      <div class="box" style="text-align:center; margin:0; cursor:pointer;" onclick="showToast(t('soon'))"><div style="font-size:26px;">💎</div><div style="font-weight:800; font-size:13px; margin-top:4px;">GRAM</div></div>
+      <div class="box" style="text-align:center; margin:0; cursor:pointer;" onclick="showToast('GRAM через @CryptoBot скоро!')"><div style="font-size:26px;">💎</div><div style="font-weight:800; font-size:13px; margin-top:4px;">GRAM</div></div>
       <div class="box" style="text-align:center; margin:0; border-color:var(--red); cursor:pointer;"><div style="font-size:26px;">⭐</div><div style="font-weight:800; font-size:13px; margin-top:4px;">Stars</div></div>
-      <div class="box" style="text-align:center; margin:0; cursor:pointer;" onclick="showToast(t('soon'))"><div style="font-size:26px;">🎁</div><div style="font-weight:800; font-size:13px; margin-top:4px;" data-i18n="by_gift">Подарком</div></div>
+      <div class="box" style="text-align:center; margin:0; cursor:pointer;" onclick="topupByGift()"><div style="font-size:26px;">🎁</div><div style="font-weight:800; font-size:13px; margin-top:4px;" data-i18n="by_gift">Подарком</div></div>
     </div>
     <div class="box">
       <p style="color:var(--muted); font-size:13px; margin-bottom:6px;" data-i18n="topup_sum">Сумма пополнения (⭐)</p>
@@ -179,7 +211,6 @@
       <button class="btn-primary" onclick="payStars()" data-i18n="pay_stars">Оплатить звездами</button>
     </div>
   </div>
-
   <div id="screen-withdraw" class="screen">
     <div class="sec-title"><span data-i18n="wd_title">Вывод подарками</span><button class="btn-secondary" onclick="openScreen('profile')">✕</button></div>
     <div class="box">
@@ -493,6 +524,17 @@
       }).join("");
     }
 
+        function topupByGift() {
+      apiCall({ action: "topup_gift" }, function(res) {
+        if (res && res.ok) {
+          showToast("Инструкция по пополнению подарком на @backpack отправлена в бота!");
+          setTimeout(function() { if (tg.close) tg.close(); }, 800);
+        } else {
+          showToast("Отправь подарок на @backpack с твоим ID в комментарии!");
+        }
+      });
+    }
+
     function openCase(id) {
       const c = CASES_DATA.find(function(x) { return x.id === id; });
       if (!c) return;
@@ -505,10 +547,30 @@
         state.balance -= c.price;
       }
       const drop = c.loot[Math.floor(Math.random() * c.loot.length)];
-      state.inventory.push(drop);
-      if (!state.bestItem || drop.val > state.bestItem.val) state.bestItem = drop;
       saveLocal();
-      showToast("Выпало: " + drop.icon + " " + drop.name + " (" + drop.val + " ⭐)!");
+
+      let ticks = 0;
+      const spinBanner = document.createElement("div");
+      spinBanner.style.cssText = "position:fixed; inset:0; background:rgba(0,0,0,0.88); z-index:9500; display:flex; flex-direction:column; align-items:center; justify-content:center;";
+      spinBanner.innerHTML = '<div style="font-size:14px; color:var(--muted); margin-bottom:10px;">Открываем кейс...</div><div id="case-roulette-box" style="font-size:64px; background:var(--card); border:2px solid var(--gold); padding:24px 40px; border-radius:24px; transition:0.1s;">🎁</div><div id="case-roulette-name" style="margin-top:12px; font-weight:800; font-size:18px;">...</div>';
+      document.body.appendChild(spinBanner);
+
+      const timer = setInterval(function() {
+        ticks++;
+        const rnd = c.loot[ticks % c.loot.length];
+        document.getElementById("case-roulette-box").textContent = rnd.icon;
+        document.getElementById("case-roulette-name").textContent = rnd.name + " (" + rnd.val + " ⭐)";
+        if (ticks >= 18) {
+          clearInterval(timer);
+          document.getElementById("case-roulette-box").textContent = drop.icon;
+          document.getElementById("case-roulette-box").style.transform = "scale(1.15)";
+          document.getElementById("case-roulette-name").innerHTML = '<span style="color:var(--gold);">Выпало: ' + drop.name + ' (' + drop.val + ' ⭐)!</span>';
+          state.inventory.push(drop);
+          if (!state.bestItem || drop.val > state.bestItem.val) state.bestItem = drop;
+          saveLocal();
+          setTimeout(function() { spinBanner.remove(); }, 1300);
+        }
+      }, 90);
     }
 
     function sellItem(idx) {
@@ -520,11 +582,12 @@
       }
     }
 
-    let crashTimer = null, crashMult = 1.0, crashBet = 0, minesState = null;
+    let crashTimer = null, crashMult = 1.0, crashBet = 0, minesState = null, isSpinning = false;
 
     function openGame(type) {
       clearInterval(crashTimer);
       crashTimer = null;
+      isSpinning = false;
       openScreen("play");
       const titles = { dice: "🎲 " + t("g_dice"), slots: "🎰 " + t("g_slots"), basket: "🏀 " + t("g_basket"), flip: "🪙 " + t("g_flip"), crash: "🚀 " + t("g_crash"), roulette: "🎡 " + t("g_roulette"), mines: "💣 " + t("g_mines") };
       document.getElementById("play-title").textContent = titles[type] || "Game";
@@ -539,67 +602,189 @@
           '<div class="chip" onclick="document.getElementById(\'game-bet\').value=500">500 ⭐</div>' +
         '</div>';
 
-      if (type === "dice" || type === "slots" || type === "basket") {
-        const icons = { dice: "🎲", slots: "🎰", basket: "🏀" };
-        area.innerHTML = '<div id="game-res" style="font-size:56px;text-align:center;margin:16px 0;">' + icons[type] + '</div>' + betControls + '<button class="btn-primary" onclick="playInstant(\'' + type + '\')">' + t("play_btn") + '</button>';
+      if (type === "slots") {
+        area.innerHTML = '<div style="display:flex;justify-content:center;gap:10px;margin:18px 0;"><div id="sl-1" style="background:var(--bg);border:2px solid var(--gold);border-radius:14px;width:68px;height:78px;display:flex;align-items:center;justify-content:center;font-size:38px;">7️⃣</div><div id="sl-2" style="background:var(--bg);border:2px solid var(--gold);border-radius:14px;width:68px;height:78px;display:flex;align-items:center;justify-content:center;font-size:38px;">7️⃣</div><div id="sl-3" style="background:var(--bg);border:2px solid var(--gold);border-radius:14px;width:68px;height:78px;display:flex;align-items:center;justify-content:center;font-size:38px;">7️⃣</div></div><div id="game-status" style="text-align:center;font-weight:800;min-height:22px;margin-bottom:8px;"></div>' + betControls + '<button class="btn-primary" onclick="playSlotsAnim()">Крутить слоты</button>';
+      } else if (type === "dice") {
+        area.innerHTML = '<div id="game-res" style="font-size:64px;text-align:center;margin:16px 0;transition:0.15s;">🎲</div><div id="game-status" style="text-align:center;font-weight:800;min-height:22px;margin-bottom:8px;"></div>' + betControls + '<button class="btn-primary" onclick="playDiceAnim()">Бросить кубик</button>';
+      } else if (type === "basket") {
+        area.innerHTML = '<div style="text-align:center;margin:16px 0;font-size:54px;"><span id="ball-anim" style="display:inline-block;transition:0.3s;">🏀</span> ➔ 🥅</div><div id="game-status" style="text-align:center;font-weight:800;min-height:22px;margin-bottom:8px;"></div>' + betControls + '<button class="btn-primary" onclick="playBasketAnim()">Бросить мяч</button>';
       } else if (type === "flip") {
-        area.innerHTML = '<div id="game-res" style="font-size:56px;text-align:center;margin:16px 0;">🪙</div>' + betControls + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button class="btn-primary" onclick="playFlip(\'heads\')">Орёл (x1.9)</button><button class="btn-primary" onclick="playFlip(\'tails\')">Решка (x1.9)</button></div>';
+        area.innerHTML = '<div id="coin-anim" style="font-size:64px;text-align:center;margin:16px 0;transition:transform 0.6s;">🪙</div><div id="game-status" style="text-align:center;font-weight:800;min-height:22px;margin-bottom:8px;"></div>' + betControls + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button class="btn-primary" onclick="playFlipAnim(\'heads\')">Орёл (x1.9)</button><button class="btn-primary" onclick="playFlipAnim(\'tails\')">Решка (x1.9)</button></div>';
       } else if (type === "roulette") {
-        area.innerHTML = '<div id="game-res" style="font-size:52px;text-align:center;margin:16px 0;">🎡</div>' + betControls + '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;"><button class="btn-primary" style="background:#d92638;" onclick="playRoulette(\'red\')">🔴 x2</button><button class="btn-primary" style="background:#2b2e38;" onclick="playRoulette(\'black\')">⚫ x2</button><button class="btn-primary" style="background:#16a34a;" onclick="playRoulette(\'zero\')">🟢 x14</button></div>';
+        area.innerHTML = '<div id="roul-strip" style="display:flex;justify-content:center;gap:8px;font-size:36px;margin:18px 0;padding:10px;background:var(--bg);border-radius:14px;">🔴 ⚫ 🔴 🟢 ⚫</div><div id="game-status" style="text-align:center;font-weight:800;min-height:22px;margin-bottom:8px;"></div>' + betControls + '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;"><button class="btn-primary" style="background:#d92638;" onclick="playRouletteAnim(\'red\')">🔴 x2</button><button class="btn-primary" style="background:#2b2e38;" onclick="playRouletteAnim(\'black\')">⚫ x2</button><button class="btn-primary" style="background:#16a34a;" onclick="playRouletteAnim(\'zero\')">🟢 x14</button></div>';
       } else if (type === "crash") {
-area.innerHTML = '🚀1.00x' + betControls + 'Запустить ракету';
-} else if (type === "mines") {
-area.innerHTML = '' + betControls + 'Начать игру (3 мины)';
-}
-}
-function takeBet() {
-const b = parseInt(document.getElementById("game-bet").value) || 0;
-if (b < 10) { showToast("Минимальная ставка 10 ⭐"); return 0; }
-if (state.balance < b) { showToast("Не хватает звёзд!"); return 0; }
-state.balance -= b;
-saveLocal();
-return b;
-}
-function playInstant(type) {
-const b = takeBet(); if (!b) return;
-const win = Math.random() < 0.42;
-const mult = type === "slots" ? 3.5 : (type === "dice" ? 2.5 : 2.0);
-if (win) {
-const p = Math.floor(b * mult);
+        area.innerHTML = '<div style="text-align:center;padding:20px 0;"><div id="rocket-icon" style="font-size:48px;transition:0.2s;">🚀</div><div id="crash-x" style="font-size:38px;font-weight:900;color:var(--green);">1.00x</div></div>' + betControls + '<button class="btn-primary" id="crash-btn" onclick="startCrash()">Запустить ракету</button>';
+      } else if (type === "mines") {
+        area.innerHTML = '<div id="mines-box"></div>' + betControls + '<button class="btn-primary" onclick="startMines()">Начать игру (3 мины)</button>';
+      }
+    }
+
+    function takeBet() {
+      if (isSpinning) return 0;
+      const b = parseInt(document.getElementById("game-bet").value) || 0;
+      if (b < 10) { showToast("Минимальная ставка 10 ⭐"); return 0; }
+      if (state.balance < b) { showToast("Не хватает звёзд!"); return 0; }
+      state.balance -= b;
+      saveLocal();
+      return b;
+    }
+
+    function playSlotsAnim() {
+      const b = takeBet(); if (!b) return;
+      isSpinning = true;
+      document.getElementById("game-status").textContent = "Барабаны крутятся...";
+      const syms = ["🍒", "🍋", "🍇", "💎", "7️⃣", "🔔"];
+      const win = Math.random() < 0.42;
+      const winSym = syms[Math.floor(Math.random() * syms.length)];
+      let step = 0;
+      const tmr = setInterval(function() {
+        step++;
+        if (step < 12) document.getElementById("sl-1").textContent = syms[step % syms.length];
+        else document.getElementById("sl-1").textContent = win ? winSym : "🍒";
+        if (step < 18) document.getElementById("sl-2").textContent = syms[(step + 2) % syms.length];
+        else document.getElementById("sl-2").textContent = win ? winSym : "🍋";
+        if (step < 24) document.getElementById("sl-3").textContent = syms[(step + 4) % syms.length];
+        else {
+          document.getElementById("sl-3").textContent = win ? winSym : "🔔";
+          clearInterval(tmr);
+          isSpinning = false;
+          if (win) {
+            const p = Math.floor(b * 3.5);
+            state.balance += p; saveLocal();
+            document.getElementById("game-status").innerHTML = '<span style="color:var(--green);">🎉 ДЖЕКПОТ! +' + p + ' ⭐</span>';
+            showToast("Победа! +" + p + " ⭐");
+          } else {
+            document.getElementById("game-status").innerHTML = '<span style="color:var(--muted);">Не совпало (-' + b + ' ⭐)</span>';
+          }
+        }
+      }, 75);
+    }
+
+    function playDiceAnim() {
+      const b = takeBet(); if (!b) return;
+      isSpinning = true;
+      const el = document.getElementById("game-res");
+      const faces = ["1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣", "6️⃣"];
+      let step = 0;
+      const tmr = setInterval(function() {
+        step++;
+        el.textContent = faces[Math.floor(Math.random() * 6)];
+        el.style.transform = "rotate(" + (step * 45) + "deg) scale(1.15)";
+if (step >= 14) {
+clearInterval(tmr);
+el.style.transform = "rotate(0deg) scale(1)";
+isSpinning = false;
+const roll = Math.floor(Math.random() * 6) + 1;
+el.textContent = faces[roll - 1];
+if (roll >= 4) {
+const p = Math.floor(b * 2.2);
 state.balance += p; saveLocal();
-document.getElementById("game-res").textContent = "🎉 +" + p + " ⭐";
+document.getElementById("game-status").innerHTML = 'Выпало ' + roll + '! +' + p + ' ⭐';
 showToast("Победа! +" + p + " ⭐");
 } else {
-document.getElementById("game-res").textContent = "💨 Мимо";
-showToast("Не повезло (-" + b + " ⭐)");
+document.getElementById("game-status").innerHTML = 'Выпало ' + roll + ' (нужно 4+)';
 }
 }
-function playFlip(side) {
+}, 80);
+}
+function playBasketAnim() {
 const b = takeBet(); if (!b) return;
-if (Math.random() < 0.48) {
+isSpinning = true;
+const ball = document.getElementById("ball-anim");
+ball.style.transform = "translate(35px, -25px) rotate(180deg)";
+setTimeout(function() {
+const win = Math.random() < 0.45;
+ball.style.transform = win ? "translate(65px, 5px)" : "translate(20px, 15px)";
+setTimeout(function() {
+ball.style.transform = "translate(0, 0)";
+isSpinning = false;
+if (win) {
+const p = Math.floor(b * 2.0);
+state.balance += p; saveLocal();
+document.getElementById("game-status").innerHTML = '🔥 ТОЧНО В КОЛЬЦО! +' + p + ' ⭐';
+showToast("Гол! +" + p + " ⭐");
+} else {
+document.getElementById("game-status").innerHTML = 'Отскочил от дужки (-' + b + ' ⭐)';
+}
+}, 350);
+}, 350);
+}
+function playFlipAnim(side) {
+const b = takeBet(); if (!b) return;
+isSpinning = true;
+const coin = document.getElementById("coin-anim");
+coin.style.transform = "rotateY(1080deg) scale(1.2)";
+setTimeout(function() {
+coin.style.transform = "rotateY(0deg) scale(1)";
+isSpinning = false;
+const res = Math.random() < 0.48 ? side : (side === "heads" ? "tails" : "heads");
+coin.textContent = res === "heads" ? "🦅" : "🪙";
+if (res === side) {
 const p = Math.floor(b * 1.9);
 state.balance += p; saveLocal();
-document.getElementById("game-res").textContent = "🪙 +" + p + " ⭐";
-showToast("Угадал! +" + p + " ⭐");
+document.getElementById("game-status").innerHTML = 'Угадал! +' + p + ' ⭐';
+showToast("Победа! +" + p + " ⭐");
 } else {
-document.getElementById("game-res").textContent = "❌ Мимо";
-showToast("Не угадал (-" + b + " ⭐)");
+document.getElementById("game-status").innerHTML = 'Не угадал (-' + b + ' ⭐)';
 }
+}, 650);
 }
-function playRoulette(color) {
+function playRouletteAnim(color) {
 const b = takeBet(); if (!b) return;
-const r = Math.random() * 100;
-const out = r < 47 ? "red" : (r < 94 ? "black" : "zero");
+isSpinning = true;
+const strip = document.getElementById("roul-strip");
+const items = ["🔴", "⚫", "🔴", "⚫", "🟢", "🔴", "⚫"];
+let step = 0;
+const tmr = setInterval(function() {
+step++;
+const first = items.shift();
+items.push(first);
+strip.innerHTML = items.slice(0, 5).map(function(x, idx) {
+return idx === 2 ? '' + x + '' : x;
+}).join(" ");
+if (step >= 18) {
+clearInterval(tmr);
+isSpinning = false;
+const center = items[2];
+const out = center === "🔴" ? "red" : (center === "⚫" ? "black" : "zero");
 if (out === color) {
 const p = b * (out === "zero" ? 14 : 2);
 state.balance += p; saveLocal();
-document.getElementById("game-res").textContent = "🎉 +" + p + " ⭐";
-showToast("Выпал твой сектор! +" + p + " ⭐");
+document.getElementById("game-status").innerHTML = '🎉 Выпал ' + center + '! +' + p + ' ⭐';
+showToast("Победа! +" + p + " ⭐");
 } else {
-document.getElementById("game-res").textContent = out === "red" ? "🔴" : (out === "black" ? "⚫" : "🟢");
-showToast("Выпал другой цвет (-" + b + " ⭐)");
+document.getElementById("game-status").innerHTML = 'Выпал ' + center + ' (-' + b + ' ⭐)';
 }
 }
+}, 95);
+}
+
+2. И в самом низу файла (перед `</script>`) замени блок `LIVE_POOL` / `pushLiveItem` на `refreshRealLive()`:
+
+```javascript
+    function refreshRealLive() {
+      apiCall({ action: "get_live" }, function(res) {
+        if (res && res.ok && res.live) {
+          const feed = document.getElementById("live-feed");
+          if (!feed) return;
+          feed.innerHTML = res.live.map(function(item) {
+            return '<div style="background:var(--card); border:1px solid rgba(255,42,60,0.35); border-radius:14px; padding:8px 12px; display:flex; align-items:center; gap:8px; min-width:145px;">' +
+              '<div style="font-size:24px;">' + item.icon + '</div>' +
+              '<div><div style="font-size:12px; font-weight:700; color:#ddd;">' + item.user + '</div><div style="font-size:13px; font-weight:900; color:var(--green);">' + item.sum + ' ⭐</div></div>' +
+            '</div>';
+          }).join("");
+        }
+      });
+    }
+    setInterval(refreshRealLive, 8000);
+
+    window.addEventListener("load", function() {
+      loadLocal();
+      refreshRealLive();
+    });
+  </script>
+</body>
+</html>
 function startCrash() {
 if (crashTimer) {
 clearInterval(crashTimer); crashTimer = null;
