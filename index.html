@@ -388,6 +388,9 @@
       apiCall({ action: "sync" }, function(res) {
         if (res && res.ok) {
           state.balance = res.balance;
+                    if (res.avatar) {
+            document.getElementById("user-avatar").innerHTML = '<img src="' + res.avatar + '" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">';
+          }
           state.usedPromos = res.usedPromos || [];
           state.usedPacks = res.usedPacks || [];
           state.inventory = res.inventory || [];
