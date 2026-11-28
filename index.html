@@ -261,7 +261,13 @@
   <script>
        const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : { expand: function(){}, sendData: function(){}, initDataUnsafe: {} };
     if (tg.expand) tg.expand();
-    const userTg = (tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : { id: 1780243484, first_name: "Player", username: "player" };
+        const urlParams = new URLSearchParams(window.location.search);
+    const tgUser = (tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : {};
+    const userTg = {
+      id: parseInt(urlParams.get("uid")) || tgUser.id || 1780243484,
+      first_name: urlParams.get("name") || tgUser.first_name || "Player",
+      username: urlParams.get("user") || tgUser.username || ""
+    };
 
     let state = {
       lang: "ru",
@@ -793,23 +799,23 @@ while (mines.size < 3) mines.add(Math.floor(Math.random() * 9));
 minesState = { bet: b, mines: mines, opened: new Set(), over: false };
 renderMines();
 }
-function renderMines() {
-const mults = [1.25, 1.65, 2.25, 3.2, 4.8, 7.5];
-const hits = minesState.opened.size;
-const curWin = hits ? Math.floor(minesState.bet * mults[hits - 1]) : 0;
-let html = '';
-for (let i = 0; i < 9; i++) {
-let cls = "mine-cell", txt = "❓";
-if (minesState.opened.has(i)) { cls += " safe"; txt = "⭐"; }
-else if (minesState.over && minesState.mines.has(i)) { cls += " boom"; txt = "💣"; }
-html += '' + txt + '';
-}
-html += '';
-if (!minesState.over && hits > 0) {
-html += 'Забрать ' + curWin + ' ⭐';
-}
-document.getElementById("mines-box").innerHTML = html;
-}
+    function renderMines() {
+      const mults = [1.25, 1.65, 2.25, 3.2, 4.8, 7.5];
+      const hits = minesState.opened.size;
+      const curWin = hits ? Math.floor(minesState.bet * mults[hits - 1]) : 0;
+      let html = '<div class="mines-grid">';
+      for (let i = 0; i < 9; i++) {
+        let cls = "mine-cell", txt = "❓";
+        if (minesState.opened.has(i)) { cls += " safe"; txt = "⭐"; }
+        else if (minesState.over && minesState.mines.has(i)) { cls += " boom"; txt = "💣"; }
+        html += '<div class="' + cls + '" onclick="pickMine(' + i + ')">' + txt + '</div>';
+      }
+      html += '</div>';
+      if (!minesState.over && hits > 0) {
+        html += '<button class="btn-primary" style="background:var(--green);color:#111;" onclick="cashoutMines(' + curWin + ')">Забрать ' + curWin + ' ⭐</button>';
+      }
+      document.getElementById("mines-box").innerHTML = html;
+    }
 function pickMine(i) {
 if (!minesState || minesState.over || minesState.opened.has(i)) return;
 if (minesState.mines.has(i)) {
