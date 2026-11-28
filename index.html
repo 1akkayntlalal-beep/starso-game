@@ -242,6 +242,19 @@
         <button class="btn-secondary" onclick="openScreen('withdraw')" data-i18n="withdraw">Вывести</button>
       </div>
     </div>
+        <div class="box">
+      <div style="font-size:13px; color:var(--muted); margin-bottom:8px;">Выбери значок профиля</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <div class="chip" style="font-size:20px; padding:6px 12px;" onclick="setAvatarIcon('👑')">👑</div>
+        <div class="chip" style="font-size:20px; padding:6px 12px;" onclick="setAvatarIcon('💎')">💎</div>
+        <div class="chip" style="font-size:20px; padding:6px 12px;" onclick="setAvatarIcon('🐉')">🐉</div>
+        <div class="chip" style="font-size:20px; padding:6px 12px;" onclick="setAvatarIcon('🚀')">🚀</div>
+        <div class="chip" style="font-size:20px; padding:6px 12px;" onclick="setAvatarIcon('🦊')">🦊</div>
+        <div class="chip" style="font-size:20px; padding:6px 12px;" onclick="setAvatarIcon('🔥')">🔥</div>
+        <div class="chip" style="font-size:20px; padding:6px 12px;" onclick="setAvatarIcon('👾')">👾</div>
+        <div class="chip" style="font-size:20px; padding:6px 12px;" onclick="setAvatarIcon('⚡')">⚡</div>
+      </div>
+    </div>
     <div class="box">
       <h4 style="margin-bottom:8px;">🎁 <span data-i18n="promo_title">Промокод</span></h4>
       <div style="display:flex; gap:8px;">
@@ -346,7 +359,14 @@
       window._toastT = setTimeout(function() { el.style.display = "none"; }, 2600);
     }
                   const API_BASE = "https://" + "hh25qandrp" + ".apps.bot-hosting.cloud/";
-
+    function setAvatarIcon(icon) {
+      state.avatar = icon;
+      const av = document.getElementById("user-avatar");
+      av.style.fontSize = "22px";
+      av.textContent = icon;
+      saveLocal();
+      showToast("Аватар обновлён: " + icon);
+    }
     function apiCall(payload, cb) {
       payload.uid = userTg.id;
       payload.username = userTg.username || "";
@@ -378,19 +398,26 @@
       if (raw) Object.assign(state, JSON.parse(raw));
       document.getElementById("prof-name").textContent = userTg.username ? ("@" + userTg.username) : userTg.first_name;
       if (userTg.photo_url) {
+              if (state.avatar) {
+        const av = document.getElementById("user-avatar");
+        av.style.fontSize = "22px";
+        av.textContent = state.avatar;
+      } else if (userTg.photo_url) {
         document.getElementById("user-avatar").innerHTML = '<img src="' + userTg.photo_url + '">';
       } else {
         document.getElementById("user-avatar").textContent = (userTg.first_name || "S").toUpperCase();
       }
-      updateUI();
       renderCases();
 
       apiCall({ action: "sync" }, function(res) {
         if (res && res.ok) {
           state.balance = res.balance;
-                    if (res.avatar) {
-            document.getElementById("user-avatar").innerHTML = '<img src="' + res.avatar + '" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">';
-          }
+                           if (res.avatar) {
+            state.avatar = res.avatar;
+            const av = document.getElementById("user-avatar");
+            av.style.fontSize = "22px";
+            av.textContent = res.avatar;
+          }  
           state.usedPromos = res.usedPromos || [];
           state.usedPacks = res.usedPacks || [];
           state.inventory = res.inventory || [];
