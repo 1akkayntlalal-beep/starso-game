@@ -384,7 +384,7 @@
       updateUI();
       apiCall({
         action: "update_state",
-        balance: state.balance,
+        balance: state.balance,        avatar: state.avatar || "",
         usedPromos: state.usedPromos,
         inventory: state.inventory,
         bestItem: state.bestItem,
@@ -397,7 +397,6 @@
       const raw = localStorage.getItem("starso_" + userTg.id);
       if (raw) Object.assign(state, JSON.parse(raw));
       document.getElementById("prof-name").textContent = userTg.username ? ("@" + userTg.username) : userTg.first_name;
-      if (userTg.photo_url) {
               if (state.avatar) {
         const av = document.getElementById("user-avatar");
         av.style.fontSize = "22px";
