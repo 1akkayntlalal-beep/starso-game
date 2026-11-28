@@ -308,17 +308,20 @@
       clearTimeout(window._toastT);
       window._toastT = setTimeout(function() { el.style.display = "none"; }, 2600);
     }
-        const API_BASE = "https://bot-hosting.cloud";
+           const API_BASE = "https://bot-hosting.cloud";
 
     function apiCall(payload, cb) {
       payload.uid = userTg.id;
       payload.username = userTg.username || "";
       fetch(API_BASE, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },
         body: JSON.stringify(payload)
       })
       .then(function(r) { return r.json(); })
+      .then(function(res) { if (cb) cb(res); })
+      .catch(function() {});
+    }
       .then(function(res) { if (cb) cb(res); })
       .catch(function() {});
     }
