@@ -246,8 +246,7 @@
 
     const DICT = {
       ru: {
-        topup: "Пополнить", one_time: "РАЗОВАЯ АКЦИЯ", pack1_desc: "Выгода +300 звёзд на баланс",
-        pack2_desc: "Выгода +500 звёзд на баланс", live_out: "LIVE ВЫВОДЫ", games_title: "Игры",
+        topup: "Пополнить", one_time: "Разовая акция", games_title: "Игры",
         g_dice: "Кубик", g_slots: "Слоты", g_basket: "Баскетбол", g_flip: "Монетка",
         g_crash: "Краш", g_roulette: "Рулетка", g_mines: "Мины", g_cases: "Кейсы",
         back: "← Назад", nav_games: "Игры", nav_cases: "Кейсы", nav_bonus: "Бонусы",
@@ -263,8 +262,7 @@
         play_btn: "Играть", bet_label: "Ставка (⭐)", open_free: "Открыть бесплатно", open_for: "Открыть за"
       },
       en: {
-        topup: "Deposit", one_time: "ONE-TIME OFFER", pack1_desc: "+300 bonus stars to balance",
-        pack2_desc: "+500 bonus stars to balance", live_out: "LIVE PAYOUTS", games_title: "Games",
+        topup: "Deposit", one_time: "One-time offer", games_title: "Games",
         g_dice: "Dice", g_slots: "Slots", g_basket: "Basketball", g_flip: "Coinflip",
         g_crash: "Crash", g_roulette: "Roulette", g_mines: "Mines", g_cases: "Cases",
         back: "← Back", nav_games: "Games", nav_cases: "Cases", nav_bonus: "Bonuses",
@@ -286,10 +284,10 @@
       { id: "1", nameRu: "Малый кейс", nameEn: "Small Case", price: 100, icon: "📦", loot: [{name:"Роза", val:25, icon:"🌹"}, {name:"Торт", val:50, icon:"🎂"}, {name:"Кубок", val:100, icon:"🏆"}, {name:"Кольцо", val:300, icon:"💍"}] },
       { id: "2", nameRu: "Средний кейс", nameEn: "Medium Case", price: 500, icon: "💼", loot: [{name:"Кубок", val:100, icon:"🏆"}, {name:"Кольцо", val:450, icon:"💍"}, {name:"Алмаз", val:1000, icon:"💎"}, {name:"Корона", val:1500, icon:"👑"}] },
       { id: "3", nameRu: "Большой кейс", nameEn: "Big Case", price: 1000, icon: "🧳", loot: [{name:"Кольцо", val:200, icon:"💍"}, {name:"Алмаз", val:900, icon:"💎"}, {name:"Корона", val:2000, icon:"👑"}, {name:"Ракета", val:3000, icon:"🚀"}] },
-      { id: "4", nameRu: "💎 Мажорский кейс", nameEn: "💎 Major Case", price: 2500, icon: "💎", loot: [{name:"Алмаз", val:1200, icon:"💎"}, {name:"Корона", val:3500, icon:"👑"}, {name:"Ракета", val:8000, icon:"🚀"}] },
-      { id: "5", nameRu: "👑 Элитный кейс", nameEn: "👑 Elite Case", price: 5000, icon: "👑", loot: [{name:"Корона", val:2500, icon:"👑"}, {name:"Ракета", val:7000, icon:"🚀"}, {name:"Трон", val:16000, icon:"🔱"}] },
-      { id: "6", nameRu: "🚀 Космический кейс", nameEn: "🚀 Space Case", price: 10000, icon: "🚀", loot: [{name:"Ракета", val:5000, icon:"🚀"}, {name:"Планета", val:14000, icon:"🪐"}, {name:"Звезда", val:35000, icon:"🌟"}] },
-      { id: "7", nameRu: "🔥 Миллионерский кейс", nameEn: "🔥 Millionaire Case", price: 25000, icon: "🔥", loot: [{name:"Звезда", val:12500, icon:"🌟"}, {name:"Остров", val:50000, icon:"🏝️"}, {name:"Джекпот", val:90000, icon:"💰"}] }
+      { id: "4", nameRu: "Мажорский кейс", nameEn: "Major Case", price: 2500, icon: "💎", loot: [{name:"Алмаз", val:1200, icon:"💎"}, {name:"Корона", val:3500, icon:"👑"}, {name:"Ракета", val:8000, icon:"🚀"}] },
+      { id: "5", nameRu: "Элитный кейс", nameEn: "Elite Case", price: 5000, icon: "👑", loot: [{name:"Корона", val:2500, icon:"👑"}, {name:"Ракета", val:7000, icon:"🚀"}, {name:"Трон", val:16000, icon:"🔱"}] },
+      { id: "6", nameRu: "Космический кейс", nameEn: "Space Case", price: 10000, icon: "🚀", loot: [{name:"Ракета", val:5000, icon:"🚀"}, {name:"Планета", val:14000, icon:"🪐"}, {name:"Звезда", val:35000, icon:"🌟"}] },
+      { id: "7", nameRu: "Миллионерский кейс", nameEn: "Millionaire Case", price: 25000, icon: "🔥", loot: [{name:"Звезда", val:12500, icon:"🌟"}, {name:"Остров", val:50000, icon:"🏝️"}, {name:"Джекпот", val:90000, icon:"💰"}] }
     ];
 
     function t(key) { return DICT[state.lang][key] || key; }
@@ -310,7 +308,6 @@
       clearTimeout(window._toastT);
       window._toastT = setTimeout(function() { el.style.display = "none"; }, 2600);
     }
-
     function saveLocal() {
       localStorage.setItem("starso_" + userTg.id, JSON.stringify(state));
       updateUI();
@@ -368,13 +365,14 @@
       const pay = packId === 1 ? 700 : 1000;
       const get = packId === 1 ? 1000 : 1500;
       tg.sendData(JSON.stringify({ action: "promo_pack", pack: packId, pay: pay, get: get }));
-      showToast("Счёт на " + pay + " ⭐ отправлен в бота! После оплаты придёт " + get + " ⭐");
+      showToast("Счёт на " + pay + " ⭐ отправлен в бота!");
     }
 
     function addTopup(v) {
       const inp = document.getElementById("topup-input");
       inp.value = (parseInt(inp.value) || 0) + v;
     }
+
     function payStars() {
       const sum = parseInt(document.getElementById("topup-input").value) || 0;
       if (sum < 1) return showToast("Укажи сумму!");
@@ -387,6 +385,7 @@
       document.querySelectorAll("#wd-gifts-row .chip").forEach(function(c) { c.classList.remove("active"); });
       el.classList.add("active");
     }
+
     function requestWithdraw() {
       const sum = parseInt(document.getElementById("wd-input").value) || 0;
       if (sum < state.wdGiftPrice) return showToast("Минимум " + state.wdGiftPrice + " ⭐!");
@@ -394,96 +393,105 @@
       state.balance -= sum;
       saveLocal();
       tg.sendData(JSON.stringify({ action: "withdraw", amount: sum, gift_price: state.wdGiftPrice }));
-      showToast("Заявка на вывод " + sum + " ⭐ подарками отправлена!");
+      showToast("Заявка на вывод " + sum + " ⭐ отправлена!");
     }
 
     function activatePromo() {
-const code = document.getElementById("promo-code-input").value.trim().toLowerCase();
-if (!code) return;
-if (state.usedPromos.includes(code)) return showToast("Промокод уже активирован!");
-const rewards = { "starsogame": 333, "secret": 222 };
-if (!rewards[code]) return showToast("Неверный промокод!");
-state.usedPromos.push(code);
-state.balance += rewards[code];
-saveLocal();
-document.getElementById("promo-code-input").value = "";
-showToast("Промокод активирован! +" + rewards[code] + " ⭐");
-}
-function claimDaily() {
-const now = Math.floor(Date.now() / 1000);
-if (now - state.lastDaily < 86400) {
-const rem = 86400 - (now - state.lastDaily);
-return showToast("Уже получено! Жди ещё " + Math.floor(rem / 3600) + "ч " + Math.floor((rem % 3600) / 60) + "м");
-}
-state.lastDaily = now;
-state.balance += 15;
-saveLocal();
-showToast("Получен ежедневный бонус +15 ⭐!");
-}
-function renderCases() {
-const list = document.getElementById("cases-list");
-list.innerHTML = CASES_DATA.map(function(c) {
-const name = state.lang === "ru" ? c.nameRu : c.nameEn;
-const btnText = c.price === 0 ? t("open_free") : (t("open_for") + " " + c.price + " ⭐");
-const lootStr = c.loot.map(function(x) { return x.icon + " " + x.val + "⭐"; }).join(" • ");
-return '' +
-'' +
-'' + c.icon + '' +
-'' + name + '' + lootStr + '' +
-'' +
-'' + btnText + '' +
-'';
-}).join("");
-}
-function openCase(id) {
-const c = CASES_DATA.find(function(x) { return x.id === id; });
-if (!c) return;
-const now = Math.floor(Date.now() / 1000);
-if (c.price === 0) {
-if (now - state.lastFreeCase < 86400) return showToast("Бесплатный кейс доступен 1 раз в 24 часа!");
-state.lastFreeCase = now;
-} else {
-if (state.balance < c.price) return showToast("Не хватает звёзд!");
-state.balance -= c.price;
-}
-const drop = c.loot[Math.floor(Math.random() * c.loot.length)];
-state.inventory.push(drop);
-if (!state.bestItem || drop.val > state.bestItem.val) state.bestItem = drop;
-saveLocal();
-showToast("Выпало: " + drop.icon + " " + drop.name + " (" + drop.val + " ⭐)!");
-}
-function sellItem(idx) {
-const item = state.inventory.splice(idx, 1)[0];
-if (item) {
-state.balance += item.val;
-saveLocal();
-showToast("Продано за " + item.val + " ⭐!");
-}
-}
-let crashTimer = null, crashMult = 1.0, crashBet = 0, minesState = null;
-function openGame(type) {
-clearInterval(crashTimer);
-crashTimer = null;
-openScreen("play");
-const titles = { dice: "🎲 " + t("g_dice"), slots: "🎰 " + t("g_slots"), basket: "🏀 " + t("g_basket"), flip: "🪙 " + t("g_flip"), crash: "🚀 " + t("g_crash"), roulette: "🎡 " + t("g_roulette"), mines: "💣 " + t("g_mines") };
-document.getElementById("play-title").textContent = titles[type] || "Game";
-const area = document.getElementById("play-area");
-const betControls = '' + t("bet_label") + '' +
-'' +
-'' +
-'10 ⭐' +
-'50 ⭐' +
-'100 ⭐' +
-'500 ⭐' +
-'';
-if (type === "dice" || type === "slots" || type === "basket") {
-const icons = { dice: "🎲", slots: "🎰", basket: "🏀" };
-area.innerHTML = '' + icons[type] + '' + betControls + '' + t("play_btn") + '';
-} else if (type === "flip") {
-area.innerHTML = '🪙' + betControls + 'Орёл (x1.9)Решка (x1.9)';
-} else if (type === "roulette") {
-area.innerHTML = '🎡' + betControls + '🔴 x2⚫ x2🟢 x14';
-} else if (type === "crash") {
+      const code = document.getElementById("promo-code-input").value.trim().toLowerCase();
+      if (!code) return;
+      if (state.usedPromos.includes(code)) return showToast("Промокод уже активирован!");
+      const rewards = { "starsogame": 333, "secret": 222 };
+      if (!rewards[code]) return showToast("Неверный промокод!");
+      state.usedPromos.push(code);
+      state.balance += rewards[code];
+      saveLocal();
+      document.getElementById("promo-code-input").value = "";
+      showToast("Промокод активирован! +" + rewards[code] + " ⭐");
+    }
+
+    function claimDaily() {
+      const now = Math.floor(Date.now() / 1000);
+      if (now - state.lastDaily < 86400) {
+        const rem = 86400 - (now - state.lastDaily);
+        return showToast("Уже получено! Жди ещё " + Math.floor(rem / 3600) + "ч " + Math.floor((rem % 3600) / 60) + "м");
+      }
+      state.lastDaily = now;
+      state.balance += 15;
+      saveLocal();
+      showToast("Получен ежедневный бонус +15 ⭐!");
+    }
+
+    function renderCases() {
+      const list = document.getElementById("cases-list");
+      if (!list) return;
+      list.innerHTML = CASES_DATA.map(function(c) {
+        const name = state.lang === "ru" ? c.nameRu : c.nameEn;
+        const btnText = c.price === 0 ? t("open_free") : (t("open_for") + " " + c.price + " ⭐");
+        const lootStr = c.loot.map(function(x) { return x.icon + " " + x.val + "⭐"; }).join(" • ");
+        return '<div class="box" style="display:flex;justify-content:space-between;align-items:center;">' +
+          '<div style="display:flex;align-items:center;gap:12px;">' +
+            '<div style="font-size:38px;">' + c.icon + '</div>' +
+            '<div><b>' + name + '</b><div style="font-size:12px;color:var(--muted);">' + lootStr + '</div></div>' +
+          '</div>' +
+          '<button class="btn-primary" style="width:auto;margin:0;padding:10px 14px;font-size:13px;" onclick="openCase(\'' + c.id + '\')">' + btnText + '</button>' +
+        '</div>';
+      }).join("");
+    }
+
+    function openCase(id) {
+      const c = CASES_DATA.find(function(x) { return x.id === id; });
+      if (!c) return;
+      const now = Math.floor(Date.now() / 1000);
+      if (c.price === 0) {
+        if (now - state.lastFreeCase < 86400) return showToast("Бесплатный кейс доступен 1 раз в 24 часа!");
+        state.lastFreeCase = now;
+      } else {
+        if (state.balance < c.price) return showToast("Не хватает звёзд!");
+        state.balance -= c.price;
+      }
+      const drop = c.loot[Math.floor(Math.random() * c.loot.length)];
+      state.inventory.push(drop);
+      if (!state.bestItem || drop.val > state.bestItem.val) state.bestItem = drop;
+      saveLocal();
+      showToast("Выпало: " + drop.icon + " " + drop.name + " (" + drop.val + " ⭐)!");
+    }
+
+    function sellItem(idx) {
+      const item = state.inventory.splice(idx, 1)[0];
+      if (item) {
+        state.balance += item.val;
+        saveLocal();
+        showToast("Продано за " + item.val + " ⭐!");
+      }
+    }
+
+    let crashTimer = null, crashMult = 1.0, crashBet = 0, minesState = null;
+
+    function openGame(type) {
+      clearInterval(crashTimer);
+      crashTimer = null;
+      openScreen("play");
+      const titles = { dice: "🎲 " + t("g_dice"), slots: "🎰 " + t("g_slots"), basket: "🏀 " + t("g_basket"), flip: "🪙 " + t("g_flip"), crash: "🚀 " + t("g_crash"), roulette: "🎡 " + t("g_roulette"), mines: "💣 " + t("g_mines") };
+      document.getElementById("play-title").textContent = titles[type] || "Game";
+      const area = document.getElementById("play-area");
+
+      const betControls = '<p style="color:var(--muted);font-size:13px;margin-bottom:6px;">' + t("bet_label") + '</p>' +
+        '<input type="number" id="game-bet" class="input-dark" value="50" min="10">' +
+        '<div class="chips-row">' +
+          '<div class="chip" onclick="document.getElementById(\'game-bet\').value=10">10 ⭐</div>' +
+          '<div class="chip" onclick="document.getElementById(\'game-bet\').value=50">50 ⭐</div>' +
+          '<div class="chip" onclick="document.getElementById(\'game-bet\').value=100">100 ⭐</div>' +
+          '<div class="chip" onclick="document.getElementById(\'game-bet\').value=500">500 ⭐</div>' +
+        '</div>';
+
+      if (type === "dice" || type === "slots" || type === "basket") {
+        const icons = { dice: "🎲", slots: "🎰", basket: "🏀" };
+        area.innerHTML = '<div id="game-res" style="font-size:56px;text-align:center;margin:16px 0;">' + icons[type] + '</div>' + betControls + '<button class="btn-primary" onclick="playInstant(\'' + type + '\')">' + t("play_btn") + '</button>';
+      } else if (type === "flip") {
+        area.innerHTML = '<div id="game-res" style="font-size:56px;text-align:center;margin:16px 0;">🪙</div>' + betControls + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button class="btn-primary" onclick="playFlip(\'heads\')">Орёл (x1.9)</button><button class="btn-primary" onclick="playFlip(\'tails\')">Решка (x1.9)</button></div>';
+      } else if (type === "roulette") {
+        area.innerHTML = '<div id="game-res" style="font-size:52px;text-align:center;margin:16px 0;">🎡</div>' + betControls + '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;"><button class="btn-primary" style="background:#d92638;" onclick="playRoulette(\'red\')">🔴 x2</button><button class="btn-primary" style="background:#2b2e38;" onclick="playRoulette(\'black\')">⚫ x2</button><button class="btn-primary" style="background:#16a34a;" onclick="playRoulette(\'zero\')">🟢 x14</button></div>';
+      } else if (type === "crash") {
 area.innerHTML = '🚀1.00x' + betControls + 'Запустить ракету';
 } else if (type === "mines") {
 area.innerHTML = '' + betControls + 'Начать игру (3 мины)';
@@ -575,17 +583,17 @@ function renderMines() {
 const mults = [1.25, 1.65, 2.25, 3.2, 4.8, 7.5];
 const hits = minesState.opened.size;
 const curWin = hits ? Math.floor(minesState.bet * mults[hits - 1]) : 0;
-      let html = '<div class="mines-grid">';
-      for (let i = 0; i < 9; i++) {
-        let cls = "mine-cell", txt = "❓";
-        if (minesState.opened.has(i)) { cls += " safe"; txt = "⭐"; }
-        else if (minesState.over && minesState.mines.has(i)) { cls += " boom"; txt = "💣"; }
-        html += '<div class="' + cls + '" onclick="pickMine(' + i + ')">' + txt + '</div>';
-      }
-      html += '</div>';
-      if (!minesState.over && hits > 0) {
-        html += '<button class="btn-primary" style="background:var(--green);color:#111;" onclick="cashoutMines(' + curWin + ')">Забрать ' + curWin + ' ⭐</button>';
-      }
+let html = '';
+for (let i = 0; i < 9; i++) {
+let cls = "mine-cell", txt = "❓";
+if (minesState.opened.has(i)) { cls += " safe"; txt = "⭐"; }
+else if (minesState.over && minesState.mines.has(i)) { cls += " boom"; txt = "💣"; }
+html += '' + txt + '';
+}
+html += '';
+if (!minesState.over && hits > 0) {
+html += 'Забрать ' + curWin + ' ⭐';
+}
 document.getElementById("mines-box").innerHTML = html;
 }
 function pickMine(i) {
@@ -602,41 +610,35 @@ state.balance += win; saveLocal();
 renderMines();
 showToast("Забрал " + win + " ⭐!");
 }
-    function updateDots() {
-      const s = document.getElementById("promo-slider");
-      const idx = Math.round(s.scrollLeft / s.offsetWidth);
-      document.getElementById("dot-0").style.width = idx === 0 ? "16px" : "6px";
-      document.getElementById("dot-0").style.background = idx === 0 ? "#fff" : "rgba(255,255,255,0.4)";
-      document.getElementById("dot-1").style.width = idx === 1 ? "16px" : "6px";
-      document.getElementById("dot-1").style.background = idx === 1 ? "#fff" : "rgba(255,255,255,0.4)";
-    }
-
-    const LIVE_POOL = [
-      { user: "В лесу", sum: "1 500", icon: "🔮" },
-      { user: "otkazano", sum: "500", icon: "🧸" },
-      { user: "apect", sum: "1 200", icon: "🏆" },
-      { user: "bogolub", sum: "300", icon: "🌹" },
-      { user: "star_king", sum: "2 500", icon: "💎" }
-    ];
-
-    function pushLiveItem() {
-      const feed = document.getElementById("live-feed");
-      if (!feed) return;
-      const item = LIVE_POOL[Math.floor(Math.random() * LIVE_POOL.length)];
-      const card = document.createElement("div");
-      card.style.cssText = "background:var(--card); border:1px solid rgba(255,42,60,0.35); border-radius:14px; padding:8px 12px; display:flex; align-items:center; gap:8px; min-width:145px;";
-      card.innerHTML = '<div style="font-size:24px;">' + item.icon + '</div><div><div style="font-size:12px; font-weight:700; color:#ddd;">' + item.user + '</div><div style="font-size:13px; font-weight:900; color:var(--green);">' + item.sum + ' ⭐</div></div>';
-      feed.prepend(card);
-      if (feed.children.length > 6) feed.lastChild.remove();
-    }
-    setInterval(pushLiveItem, 4000);
-
-    window.addEventListener("load", function() {
-      loadLocal();
-      pushLiveItem();
-      pushLiveItem();
-      pushLiveItem();
-    });
-  </script>
-</body>
-</html>
+function updateDots() {
+const s = document.getElementById("promo-slider");
+const idx = Math.round(s.scrollLeft / s.offsetWidth);
+document.getElementById("dot-0").style.width = idx === 0 ? "16px" : "6px";
+document.getElementById("dot-0").style.background = idx === 0 ? "#fff" : "rgba(255,255,255,0.4)";
+document.getElementById("dot-1").style.width = idx === 1 ? "16px" : "6px";
+document.getElementById("dot-1").style.background = idx === 1 ? "#fff" : "rgba(255,255,255,0.4)";
+}
+const LIVE_POOL = [
+{ user: "В лесу", sum: "1 500", icon: "🔮" },
+{ user: "otkazano", sum: "500", icon: "🧸" },
+{ user: "apect", sum: "1 200", icon: "🏆" },
+{ user: "bogolub", sum: "300", icon: "🌹" },
+{ user: "star_king", sum: "2 500", icon: "💎" }
+];
+function pushLiveItem() {
+const feed = document.getElementById("live-feed");
+if (!feed) return;
+const item = LIVE_POOL[Math.floor(Math.random() * LIVE_POOL.length)];
+const card = document.createElement("div");
+card.style.cssText = "background:var(--card); border:1px solid rgba(255,42,60,0.35); border-radius:14px; padding:8px 12px; display:flex; align-items:center; gap:8px; min-width:145px;";
+card.innerHTML = '' + item.icon + '' + item.user + '' + item.sum + ' ⭐';
+feed.prepend(card);
+if (feed.children.length > 6) feed.lastChild.remove();
+}
+setInterval(pushLiveItem, 4000);
+window.addEventListener("load", function() {
+loadLocal();
+pushLiveItem();
+pushLiveItem();
+pushLiveItem();
+});
