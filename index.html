@@ -89,23 +89,43 @@
       <div class="avatar-btn" onclick="openScreen('profile')" id="user-avatar">SG</div>
     </div>
   </header>
+    <div id="screen-games" class="screen active">
+    <div style="position:relative; margin-bottom:14px;">
+      <div class="promo-slider" id="promo-slider" onscroll="updateDots()">
+        <div class="promo-card" id="pack-1" style="background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 55%, #1e3a8a 100%); border:none; min-height:135px; position:relative; overflow:hidden;">
+          <div style="z-index:2; max-width:68%;">
+            <div style="font-size:13px; font-weight:700; opacity:0.9;" data-i18n="one_time">Разовая акция</div>
+            <div style="font-size:26px; font-weight:900; line-height:1.1; margin:4px 0;">1 000 ⭐ <span style="font-size:15px; font-weight:700; opacity:0.85;">за 700 ⭐</span></div>
+            <button onclick="buyPromoPack(1)" style="margin-top:10px; background:rgba(255,255,255,0.22); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,0.3); color:#fff; padding:8px 16px; border-radius:20px; font-weight:800; font-size:13px; cursor:pointer;">Купить за 700 ⭐ ›</button>
+          </div>
+          <div style="position:absolute; right:14px; bottom:10px; width:76px; height:76px;">
+            <svg viewBox="0 0 64 64" width="76" height="76"><circle cx="32" cy="32" r="28" fill="#fbbf24"/><path d="M32 14l5.5 11.2 12.3 1.8-8.9 8.7 2.1 12.3L32 42.2 21 48l2.1-12.3-8.9-8.7 12.3-1.8z" fill="#fff"/></svg>
+          </div>
+        </div>
 
-  <div id="screen-games" class="screen active">
-    <div class="promo-slider">
-      <div class="promo-card" id="pack-1">
-РАЗОВАЯ АКЦИЯ1 000 ⭐ за 700 ⭐Выгода +300 звёзд на баланс
-700 ⭐
-
-
-РАЗОВАЯ АКЦИЯ1 500 ⭐ за 1 000 ⭐Выгода +500 звёзд на баланс
-1 000 ⭐
-
-LIVE ВЫВОДЫ
-
-        <div class="live-chip">🎁 @otkazano • <b>500 ⭐</b></div>
-        <div class="live-chip">🎁 @apect • <b>1 200 ⭐</b></div>
-        <div class="live-chip">🎁 @bogolub • <b>300 ⭐</b></div>
+        <div class="promo-card gold" id="pack-2" style="background: linear-gradient(135deg, #dc2626 0%, #991b1b 60%, #450a0a 100%); border:none; min-height:135px; position:relative; overflow:hidden;">
+          <div style="z-index:2; max-width:68%;">
+            <div style="font-size:13px; font-weight:700; opacity:0.9;" data-i18n="one_time">Разовая акция</div>
+            <div style="font-size:26px; font-weight:900; line-height:1.1; margin:4px 0;">1 500 ⭐ <span style="font-size:15px; font-weight:700; opacity:0.85;">за 1 000 ⭐</span></div>
+            <button onclick="buyPromoPack(2)" style="margin-top:10px; background:rgba(255,255,255,0.22); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,0.3); color:#fff; padding:8px 16px; border-radius:20px; font-weight:800; font-size:13px; cursor:pointer;">Купить за 1 000 ⭐ ›</button>
+          </div>
+          <div style="position:absolute; right:14px; bottom:10px; width:76px; height:76px;">
+            <svg viewBox="0 0 64 64" width="76" height="76"><rect x="10" y="22" width="44" height="32" rx="6" fill="#f59e0b"/><path d="M10 22h44v8H10z" fill="#fef08a"/><path d="M29 14h6v40h-6z" fill="#fff"/></svg>
+          </div>
+        </div>
       </div>
+      <div style="position:absolute; bottom:10px; left:50%; transform:translateX(-50%); display:flex; gap:5px;">
+        <span id="dot-0" style="width:16px; height:4px; border-radius:4px; background:#fff; transition:0.2s;"></span>
+        <span id="dot-1" style="width:6px; height:4px; border-radius:4px; background:rgba(255,255,255,0.4); transition:0.2s;"></span>
+      </div>
+    </div>
+
+    <div style="display:flex; align-items:stretch; gap:8px; margin-bottom:16px;">
+      <div style="background:var(--card); border:1px solid rgba(46,229,141,0.3); border-radius:12px; padding:6px 5px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; min-width:28px;">
+        <span class="dot"></span>
+        <span style="writing-mode:vertical-rl; transform:rotate(180deg); font-size:10px; font-weight:900; color:var(--green); letter-spacing:1px;">LIVE</span>
+      </div>
+      <div class="live-items" id="live-feed" style="display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; flex:1;"></div>
     </div>
     <div class="sec-title"><span data-i18n="games_title">Игры</span></div>
     <div class="games-grid">
@@ -555,17 +575,17 @@ function renderMines() {
 const mults = [1.25, 1.65, 2.25, 3.2, 4.8, 7.5];
 const hits = minesState.opened.size;
 const curWin = hits ? Math.floor(minesState.bet * mults[hits - 1]) : 0;
-let html = '';
-for (let i = 0; i < 9; i++) {
-let cls = "mine-cell", txt = "❓";
-if (minesState.opened.has(i)) { cls += " safe"; txt = "⭐"; }
-else if (minesState.over && minesState.mines.has(i)) { cls += " boom"; txt = "💣"; }
-html += '' + txt + '';
-}
-html += '';
-if (!minesState.over && hits > 0) {
-html += 'Забрать ' + curWin + ' ⭐';
-}
+      let html = '<div class="mines-grid">';
+      for (let i = 0; i < 9; i++) {
+        let cls = "mine-cell", txt = "❓";
+        if (minesState.opened.has(i)) { cls += " safe"; txt = "⭐"; }
+        else if (minesState.over && minesState.mines.has(i)) { cls += " boom"; txt = "💣"; }
+        html += '<div class="' + cls + '" onclick="pickMine(' + i + ')">' + txt + '</div>';
+      }
+      html += '</div>';
+      if (!minesState.over && hits > 0) {
+        html += '<button class="btn-primary" style="background:var(--green);color:#111;" onclick="cashoutMines(' + curWin + ')">Забрать ' + curWin + ' ⭐</button>';
+      }
 document.getElementById("mines-box").innerHTML = html;
 }
 function pickMine(i) {
@@ -582,8 +602,41 @@ state.balance += win; saveLocal();
 renderMines();
 showToast("Забрал " + win + " ⭐!");
 }
-window.addEventListener("load", function() {
-loadLocal();
-});
+    function updateDots() {
+      const s = document.getElementById("promo-slider");
+      const idx = Math.round(s.scrollLeft / s.offsetWidth);
+      document.getElementById("dot-0").style.width = idx === 0 ? "16px" : "6px";
+      document.getElementById("dot-0").style.background = idx === 0 ? "#fff" : "rgba(255,255,255,0.4)";
+      document.getElementById("dot-1").style.width = idx === 1 ? "16px" : "6px";
+      document.getElementById("dot-1").style.background = idx === 1 ? "#fff" : "rgba(255,255,255,0.4)";
+    }
 
+    const LIVE_POOL = [
+      { user: "В лесу", sum: "1 500", icon: "🔮" },
+      { user: "otkazano", sum: "500", icon: "🧸" },
+      { user: "apect", sum: "1 200", icon: "🏆" },
+      { user: "bogolub", sum: "300", icon: "🌹" },
+      { user: "star_king", sum: "2 500", icon: "💎" }
+    ];
 
+    function pushLiveItem() {
+      const feed = document.getElementById("live-feed");
+      if (!feed) return;
+      const item = LIVE_POOL[Math.floor(Math.random() * LIVE_POOL.length)];
+      const card = document.createElement("div");
+      card.style.cssText = "background:var(--card); border:1px solid rgba(255,42,60,0.35); border-radius:14px; padding:8px 12px; display:flex; align-items:center; gap:8px; min-width:145px;";
+      card.innerHTML = '<div style="font-size:24px;">' + item.icon + '</div><div><div style="font-size:12px; font-weight:700; color:#ddd;">' + item.user + '</div><div style="font-size:13px; font-weight:900; color:var(--green);">' + item.sum + ' ⭐</div></div>';
+      feed.prepend(card);
+      if (feed.children.length > 6) feed.lastChild.remove();
+    }
+    setInterval(pushLiveItem, 4000);
+
+    window.addEventListener("load", function() {
+      loadLocal();
+      pushLiveItem();
+      pushLiveItem();
+      pushLiveItem();
+    });
+  </script>
+</body>
+</html>
