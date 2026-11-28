@@ -759,32 +759,6 @@ document.getElementById("game-status").innerHTML = 'Выпал ' + center + ' (-
 }, 95);
 }
 
-2. И в самом низу файла (перед `</script>`) замени блок `LIVE_POOL` / `pushLiveItem` на `refreshRealLive()`:
-
-```javascript
-    function refreshRealLive() {
-      apiCall({ action: "get_live" }, function(res) {
-        if (res && res.ok && res.live) {
-          const feed = document.getElementById("live-feed");
-          if (!feed) return;
-          feed.innerHTML = res.live.map(function(item) {
-            return '<div style="background:var(--card); border:1px solid rgba(255,42,60,0.35); border-radius:14px; padding:8px 12px; display:flex; align-items:center; gap:8px; min-width:145px;">' +
-              '<div style="font-size:24px;">' + item.icon + '</div>' +
-              '<div><div style="font-size:12px; font-weight:700; color:#ddd;">' + item.user + '</div><div style="font-size:13px; font-weight:900; color:var(--green);">' + item.sum + ' ⭐</div></div>' +
-            '</div>';
-          }).join("");
-        }
-      });
-    }
-    setInterval(refreshRealLive, 8000);
-
-    window.addEventListener("load", function() {
-      loadLocal();
-      refreshRealLive();
-    });
-  </script>
-</body>
-</html>
 function startCrash() {
 if (crashTimer) {
 clearInterval(crashTimer); crashTimer = null;
@@ -858,30 +832,26 @@ document.getElementById("dot-0").style.background = idx === 0 ? "#fff" : "rgba(2
 document.getElementById("dot-1").style.width = idx === 1 ? "16px" : "6px";
 document.getElementById("dot-1").style.background = idx === 1 ? "#fff" : "rgba(255,255,255,0.4)";
 }
-const LIVE_POOL = [
-{ user: "В лесу", sum: "1 500", icon: "🔮" },
-{ user: "otkazano", sum: "500", icon: "🧸" },
-{ user: "apect", sum: "1 200", icon: "🏆" },
-{ user: "bogolub", sum: "300", icon: "🌹" },
-{ user: "star_king", sum: "2 500", icon: "💎" }
-];
-function pushLiveItem() {
-const feed = document.getElementById("live-feed");
-if (!feed) return;
-const item = LIVE_POOL[Math.floor(Math.random() * LIVE_POOL.length)];
-const card = document.createElement("div");
-card.style.cssText = "background:var(--card); border:1px solid rgba(255,42,60,0.35); border-radius:14px; padding:8px 12px; display:flex; align-items:center; gap:8px; min-width:145px;";
-card.innerHTML = '' + item.icon + '' + item.user + '' + item.sum + ' ⭐';
-feed.prepend(card);
-if (feed.children.length > 6) feed.lastChild.remove();
-}
-setInterval(pushLiveItem, 4000);
-window.addEventListener("load", function() {
-loadLocal();
-pushLiveItem();
-pushLiveItem();
-pushLiveItem();
-});
+    function refreshRealLive() {
+      apiCall({ action: "get_live" }, function(res) {
+        if (res && res.ok && res.live) {
+          const feed = document.getElementById("live-feed");
+          if (!feed) return;
+          feed.innerHTML = res.live.map(function(item) {
+            return '<div style="background:var(--card); border:1px solid rgba(255,42,60,0.35); border-radius:14px; padding:8px 12px; display:flex; align-items:center; gap:8px; min-width:145px;">' +
+              '<div style="font-size:24px;">' + item.icon + '</div>' +
+              '<div><div style="font-size:12px; font-weight:700; color:#ddd;">' + item.user + '</div><div style="font-size:13px; font-weight:900; color:var(--green);">' + item.sum + ' ⭐</div></div>' +
+            '</div>';
+          }).join("");
+        }
+      });
+    }
+    setInterval(refreshRealLive, 8000);
+
+    window.addEventListener("load", function() {
+      loadLocal();
+      refreshRealLive();
+    });
   </script>
 </body>
 </html>
