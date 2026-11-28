@@ -673,11 +673,12 @@ function cashoutMines(win) {
 minesState.over = true;
 state.balance += win; saveLocal();
 renderMines();
-showToast(Забрал ${win} ⭐!);
+showToast(`Забрал ${win} ⭐!`);
 }
 window.addEventListener("load", () => {
 loadLocal();
 setTimeout(() => document.getElementById("splash").classList.add("hide"), 1300);
 });
-
-
+  </script>
+</body>
+</html>
