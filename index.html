@@ -312,12 +312,13 @@
     if (tg.expand) tg.expand();
         const urlParams = new URLSearchParams(window.location.search);
     const tgUser = (tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : {};
-    const userTg = {
-      id: parseInt(urlParams.get("uid")) || tgUser.id || 1780243484,
+        const userTg = {
+      id: parseInt(urlParams.get("uid")) || tgUser.id || 0,
       first_name: urlParams.get("name") || tgUser.first_name || "Player",
       username: urlParams.get("user") || tgUser.username || ""
     };
-
+    
+    let isSynced = false;
     let state = {
       lang: "ru",
       balance: 0,
@@ -418,6 +419,7 @@
     function saveLocal() {
       localStorage.setItem("starso_" + userTg.id, JSON.stringify(state));
       updateUI();
+            if (!isSynced || !userTg.id) return;
       apiCall({
         action: "update_state",
         balance: state.balance,        avatar: state.avatar || "",
@@ -446,6 +448,7 @@
 
       apiCall({ action: "sync" }, function(res) {
         if (res && res.ok) {
+                    isSynced = true;
           state.balance = res.balance;
                            if (res.avatar) {
             state.avatar = res.avatar;
