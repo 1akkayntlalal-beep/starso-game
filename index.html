@@ -67,6 +67,17 @@
     .mine-cell { height: 74px; background: var(--card2); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800; cursor: pointer; border: 1px solid rgba(255,255,255,0.08); }
     .mine-cell.safe { background: rgba(46,229,141,0.18); border-color: var(--green); }
     .mine-cell.boom { background: rgba(255,42,60,0.25); border-color: var(--red); }
+        .g-cow { background: linear-gradient(135deg, #15803d, #0f291e); }
+    .road-wrap { background: #181a20; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 10px; margin: 12px 0; overflow: hidden; }
+    .road-lanes { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .road-lane { min-width: 58px; height: 150px; background: #262932; border-radius: 10px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 8px 4px; border-left: 2px dashed rgba(255,255,255,0.18); border-right: 2px dashed rgba(255,255,255,0.18); overflow: hidden; }
+    .road-lane.safe-lane { background: rgba(46, 229, 141, 0.12); border-color: var(--green); }
+    .road-lane.crash-lane { background: rgba(255, 42, 60, 0.28); border-color: var(--red); }
+    .lane-mult { font-size: 11px; font-weight: 900; color: var(--gold); background: rgba(0,0,0,0.55); padding: 2px 6px; border-radius: 6px; z-index: 3; }
+    .lane-sign { font-size: 20px; z-index: 3; }
+    .lane-cow { font-size: 28px; z-index: 4; transition: 0.2s; }
+    .car-anim { position: absolute; font-size: 24px; left: 50%; transform: translateX(-50%); animation: driveCar linear infinite; z-index: 2; pointer-events: none; }
+    @keyframes driveCar { 0% { top: -35px; } 100% { top: 165px; } }
     .toast { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); background: #22252e; border: 1px solid var(--red); color: #fff; padding: 10px 16px; border-radius: 14px; font-size: 13px; font-weight: 700; z-index: 9000; display: none; box-shadow: 0 8px 24px rgba(0,0,0,0.6); text-align: center; max-width: 90%; }
     nav.bottom-nav { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); width: calc(100% - 28px); max-width: 650px; z-index: 500; background: rgba(28, 30, 36, 0.97); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.12); border-radius: 28px; display: flex; justify-content: space-around; padding: 6px; box-shadow: 0 8px 25px rgba(0,0,0,0.6); }
     .nav-item { position: relative; flex: 1; text-align: center; padding: 10px 6px; border-radius: 22px; font-weight: 700; font-size: 14px; color: var(--muted); cursor: pointer; }
@@ -164,6 +175,11 @@
         <div class="game-icon"><svg viewBox="0 0 64 64" width="48" height="48"><circle cx="32" cy="36" r="16" fill="#1e1b4b" stroke="#818cf8" stroke-width="2.5"/><path d="M32 20v-6l6-4" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="10" r="3" fill="#ff2a3c"/></svg></div>
         <div class="game-name" data-i18n="g_mines">Мины</div>
       </div>
+               <div class="game-card g-cow" onclick="openGame('cow')">
+        <div class="game-online"><span class="dot"></span> 84</div>
+        <div class="game-icon"><svg viewBox="0 0 64 64" width="48" height="48"><circle cx="32" cy="32" r="22" fill="#fff"/><ellipse cx="32" cy="38" rx="14" ry="10" fill="#fbcfe8"/><circle cx="25" cy="26" r="3" fill="#111"/><circle cx="39" cy="26" r="3" fill="#111"/><circle cx="27" cy="38" r="2.2" fill="#9d174d"/><circle cx="37" cy="38" r="2.2" fill="#9d174d"/></svg></div>
+        <div class="game-name" data-i18n="g_cow">Корова</div>
+      </div> 
       <div class="game-card g-cases" onclick="openScreen('cases')">
         <div class="game-online"><span class="dot"></span> 95</div>
         <div class="game-icon"><svg viewBox="0 0 64 64" width="48" height="48"><rect x="12" y="24" width="40" height="28" rx="6" fill="#f59e0b"/><rect x="10" y="18" width="44" height="8" rx="3" fill="#fef08a"/><rect x="29" y="18" width="6" height="34" fill="#ff2a3c"/></svg></div>
@@ -298,7 +314,7 @@
       ru: {
         topup: "Пополнить", one_time: "Разовая акция", games_title: "Игры",
         g_dice: "Кубик", g_slots: "Слоты", g_basket: "Баскетбол", g_flip: "Монетка",
-        g_crash: "Краш", g_roulette: "Рулетка", g_mines: "Мины", g_cases: "Кейсы",
+        g_crash: "Краш", g_roulette: "Рулетка", g_mines: "Мины", g_cases: "Кейсы",g_cow: "Корова",
         back: "← Назад", nav_games: "Игры", nav_cases: "Кейсы", nav_bonus: "Бонусы",
         free_badge: "Бесплатно", daily_title: "Ежедневный бонус",
         daily_desc: "Забирай бесплатные звёзды каждые 24 часа!", claim_btn: "Забрать бонус",
@@ -314,7 +330,7 @@
       en: {
         topup: "Deposit", one_time: "One-time offer", games_title: "Games",
         g_dice: "Dice", g_slots: "Slots", g_basket: "Basketball", g_flip: "Coinflip",
-        g_crash: "Crash", g_roulette: "Roulette", g_mines: "Mines", g_cases: "Cases",
+        g_crash: "Crash", g_roulette: "Roulette", g_mines: "Mines", g_cases: "Cases",g_cow: "Cow Road",
         back: "← Back", nav_games: "Games", nav_cases: "Cases", nav_bonus: "Bonuses",
         free_badge: "Free", daily_title: "Daily Bonus",
         daily_desc: "Claim free stars every 24 hours!", claim_btn: "Claim Bonus",
@@ -624,7 +640,8 @@
       crashTimer = null;
       isSpinning = false;
       openScreen("play");
-      const titles = { dice: "🎲 " + t("g_dice"), slots: "🎰 " + t("g_slots"), basket: "🏀 " + t("g_basket"), flip: "🪙 " + t("g_flip"), crash: "🚀 " + t("g_crash"), roulette: "🎡 " + t("g_roulette"), mines: "💣 " + t("g_mines") };
+      const titles = { dice: "🎲 " + t("g_dice"), slots: "🎰 " + t("g_slots"), basket: "🏀 " + t("g_basket"), flip: "🪙 " + t("g_flip"), crash: "🚀 " + t("g_crash"), roulette: "🎡 " + t("g_roulette"), mines: "💣 " + t("g_mines"), cow: "🐄 " + t("g_cow")
+ };
       document.getElementById("play-title").textContent = titles[type] || "Game";
       const area = document.getElementById("play-area");
 
@@ -651,6 +668,17 @@
         area.innerHTML = '<div style="text-align:center;padding:20px 0;"><div id="rocket-icon" style="font-size:48px;transition:0.2s;">🚀</div><div id="crash-x" style="font-size:38px;font-weight:900;color:var(--green);">1.00x</div></div>' + betControls + '<button class="btn-primary" id="crash-btn" onclick="startCrash()">Запустить ракету</button>';
       } else if (type === "mines") {
         area.innerHTML = '<div id="mines-box"></div>' + betControls + '<button class="btn-primary" onclick="startMines()">Начать игру (3 мины)</button>';
+           } else if (type === "cow") {
+        area.innerHTML =
+          '<div style="font-size:12px;color:var(--muted);margin-bottom:6px;">Уровень сложности (чем выше — тем чаще машины):</div>' +
+          '<div class="chips-row" id="cow-diff-row">' +
+            '<div class="chip active" onclick="setCowDiff(0, this)">🟢 Лёгкий (1.1x)</div>' +
+            '<div class="chip" onclick="setCowDiff(1, this)">🟡 Средний (1.3x)</div>' +
+            '<div class="chip" onclick="setCowDiff(2, this)">🟠 Сложный (1.6x)</div>' +
+            '<div class="chip" onclick="setCowDiff(3, this)">🔴 Хардкор (2.2x)</div>' +
+          '</div>' +
+          '<div id="cow-board"></div>' +
+          '<div id="cow-controls">' + betControls + '<button class="btn-primary" onclick="startCowGame()">Выпустить корову 🐄</button></div>';   
       }
     }
 
@@ -663,7 +691,129 @@
       saveLocal();
       return b;
     }
+    let cowDiffIdx = 0;
+    let cowGame = null;
+    const COW_DIFFS = [
+      { name: "Лёгкий", stepMult: 1.1, crashChance: 0.24, speed: 1.4 },
+      { name: "Средний", stepMult: 1.3, crashChance: 0.36, speed: 1.0 },
+      { name: "Сложный", stepMult: 1.6, crashChance: 0.50, speed: 0.72 },
+      { name: "Хардкор", stepMult: 2.2, crashChance: 0.66, speed: 0.48 }
+    ];
 
+    function setCowDiff(idx, el) {
+      if (cowGame && !cowGame.over) return showToast("Сначала закончи текущий забег!");
+      cowDiffIdx = idx;
+      document.querySelectorAll("#cow-diff-row .chip").forEach(function(c) { c.classList.remove("active"); });
+      el.classList.add("active");
+    }
+
+    function startCowGame() {
+      const b = takeBet(); if (!b) return;
+      const cfg = COW_DIFFS[cowDiffIdx];
+      cowGame = {
+        bet: b,
+        step: 0,
+        maxLanes: 8,
+        cfg: cfg,
+        over: false,
+        crashedAt: -1
+      };
+      renderCowBoard();
+    }
+
+    function getCowMult(step, stepMult) {
+      if (step <= 0) return 1.0;
+      return +(step * stepMult).toFixed(2);
+    }
+
+    function renderCowBoard() {
+      const board = document.getElementById("cow-board");
+      const ctrls = document.getElementById("cow-controls");
+      if (!cowGame) return;
+
+      const cars = ["🚗", "🚕", "🚙", "🚓", "🏎️"];
+      let lanesHtml = '<div class="road-wrap"><div class="road-lanes" id="cow-lanes-scroll">';
+      for (let i = 1; i <= cowGame.maxLanes; i++) {
+        const passed = i <= cowGame.step;
+        const isCurrent = i === cowGame.step && !cowGame.over;
+        const isCrash = i === cowGame.crashedAt;
+        const m = getCowMult(i, cowGame.cfg.stepMult);
+
+        let cls = "road-lane";
+        if (isCrash) cls += " crash-lane";
+        else if (passed) cls += " safe-lane";
+
+        let centerContent = "";
+        if (isCrash) {
+          centerContent = '<div class="lane-cow">💥🐄</div>';
+        } else if (isCurrent) {
+          centerContent = '<div class="lane-sign">🛑</div><div class="lane-cow">🐄</div>';
+        } else if (passed) {
+          centerContent = '<div class="lane-sign">🛑</div><div style="font-size:11px;color:var(--green);font-weight:800;">СТОП</div>';
+        } else {
+          const carEmoji = cars[(i + cowDiffIdx) % cars.length];
+          const delay = ((i * 0.35) % 1.2).toFixed(2);
+          centerContent = '<div class="car-anim" style="animation-duration:' + cowGame.cfg.speed + 's;animation-delay:-' + delay + 's;">' + carEmoji + '</div>';
+        }
+
+        lanesHtml += '<div class="' + cls + '"><div class="lane-mult">' + m + 'x</div>' + centerContent + '<div style="font-size:10px;color:var(--muted);">#' + i + '</div></div>';
+      }
+      lanesHtml += '</div></div>';
+      board.innerHTML = lanesHtml;
+
+      const scroller = document.getElementById("cow-lanes-scroll");
+      if (scroller && cowGame.step > 2) scroller.scrollLeft = (cowGame.step - 2) * 64;
+
+      if (cowGame.over) {
+        ctrls.innerHTML = '<button class="btn-primary" onclick="openGame(\'cow\')">Играть снова (' + cowGame.bet + ' ⭐)</button>';
+        return;
+      }
+
+      const curMult = getCowMult(cowGame.step, cowGame.cfg.stepMult);
+      const curWin = cowGame.step > 0 ? Math.floor(cowGame.bet * curMult) : 0;
+
+      let btnsHtml = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">';
+      btnsHtml += '<button class="btn-primary" style="margin:0;" onclick="stepCow()">👣 Шаг (' + getCowMult(cowGame.step + 1, cowGame.cfg.stepMult) + 'x)</button>';
+      if (cowGame.step > 0) {
+        btnsHtml += '<button class="btn-primary" style="margin:0;background:var(--green);color:#111;" onclick="cashoutCow()">💰 Забрать ' + curWin + ' ⭐</button>';
+      } else {
+        btnsHtml += '<button class="btn-secondary" style="margin:0;opacity:0.5;" disabled>Сделай 1 шаг</button>';
+      }
+      btnsHtml += '</div>';
+      ctrls.innerHTML = btnsHtml;
+    }
+
+    function stepCow() {
+      if (!cowGame || cowGame.over) return;
+      const nextLane = cowGame.step + 1;
+      const hitChance = Math.min(0.88, cowGame.cfg.crashChance + (cowGame.step * 0.03));
+
+      if (Math.random() < hitChance) {
+        cowGame.over = true;
+        cowGame.crashedAt = nextLane;
+        renderCowBoard();
+        showToast("💥 Корову сбила машина на полосе #" + nextLane + "!");
+        return;
+      }
+
+      cowGame.step = nextLane;
+      if (cowGame.step >= cowGame.maxLanes) {
+        cowGame.maxLanes += 4;
+      }
+      renderCowBoard();
+      showToast("🛑 Знак поставлен! Множитель " + getCowMult(cowGame.step, cowGame.cfg.stepMult) + "x");
+    }
+
+    function cashoutCow() {
+      if (!cowGame || cowGame.over || cowGame.step <= 0) return;
+      cowGame.over = true;
+      const mult = getCowMult(cowGame.step, cowGame.cfg.stepMult);
+      const win = Math.floor(cowGame.bet * mult);
+      state.balance += win;
+      saveLocal();
+      renderCowBoard();
+      showToast("🎉 Корова перешла! Забрал " + win + " ⭐ (x" + mult + ")!");
+    }
     function playSlotsAnim() {
       const b = takeBet(); if (!b) return;
       isSpinning = true;
