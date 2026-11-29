@@ -206,6 +206,26 @@
       <p style="color:var(--muted); font-size:13px; margin:6px 0 14px;" data-i18n="daily_desc">Забирай бесплатные звёзды каждые 24 часа!</p>
       <button class="btn-primary" onclick="claimDaily()" data-i18n="claim_btn">Забрать бонус</button>
     </div>
+        <div class="box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h4 style="margin:0;">📅 Ежедневные квесты</h4>
+        <span id="quest-day-badge" style="background:rgba(255,42,60,0.2);color:var(--red);font-size:11px;font-weight:800;padding:3px 8px;border-radius:8px;">День 1 / 3</span>
+      </div>
+      <div id="daily-quests-list"></div>
+    </div>
+
+    <div class="box">
+      <h4 style="margin-bottom:6px;">🤝 Друзья (+67 ⭐ каждому)</h4>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">Отправь другу свой реф-код — когда он введёт его здесь, вы оба получите по <b>67 ⭐</b>!</p>
+      <div style="display:flex;gap:8px;margin-bottom:10px;">
+        <input type="text" id="my-ref-code" class="input-dark" readonly style="text-align:center;color:var(--gold);letter-spacing:1px;">
+        <button class="btn-secondary" onclick="copyMyRef()">Копировать</button>
+      </div>
+      <div id="ref-enter-box" style="display:flex;gap:8px;">
+        <input type="text" id="friend-ref-input" class="input-dark" placeholder="Код друга (например REF123...)">
+        <button class="btn-primary" style="width:auto;margin:0;padding:0 16px;" onclick="activateRefCode()">+67 ⭐</button>
+      </div>
+    </div>
   </div>
 
   <div id="screen-topup" class="screen">
@@ -793,10 +813,12 @@
         cowGame.crashedAt = nextLane;
         renderCowBoard();
         showToast("💥 Корову сбила машина на полосе #" + nextLane + "!");
+        playSfx("lose");
         return;
       }
 
       cowGame.step = nextLane;
+      playSfx("step"); addQuestProgress("cow_steps", 1);
       if (cowGame.step >= cowGame.maxLanes) {
         cowGame.maxLanes += 4;
       }
@@ -810,6 +832,7 @@
       const mult = getCowMult(cowGame.step, cowGame.cfg.stepMult);
       const win = Math.floor(cowGame.bet * mult);
       state.balance += win;
+      playSfx("win"); addQuestProgress("wins_cnt", 1);
       saveLocal();
       renderCowBoard();
       showToast("🎉 Корова перешла! Забрал " + win + " ⭐ (x" + mult + ")!");
@@ -1055,6 +1078,170 @@ document.getElementById("dot-1").style.background = idx === 1 ? "#fff" : "rgba(2
       loadLocal();
       refreshRealLive();
     });
+        let soundOn = true;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let actx = null;
+
+    function playSfx(type) {
+      if (!soundOn) return;
+      try {
+        if (!actx) actx = new AudioCtx();
+        if (actx.state === "suspended") actx.resume();
+        const now = actx.currentTime;
+        const osc = actx.createOscillator();
+        const gain = actx.createGain();
+        osc.connect(gain);
+        gain.connect(actx.destination);
+
+        if (type === "click") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(280, now + 0.05);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          osc.start(now); osc.stop(now + 0.05);
+        } else if (type === "step") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(340, now);
+          osc.frequency.exponentialRampToValueAtTime(620, now + 0.09);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.start(now); osc.stop(now + 0.09);
+        } else if (type === "win") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523, now);
+          osc.frequency.setValueAtTime(659, now + 0.08);
+          osc.frequency.setValueAtTime(784, now + 0.16);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now); osc.stop(now + 0.35);
+        } else if (type === "lose") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(200, now);
+          osc.frequency.exponentialRampToValueAtTime(65, now + 0.28);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now); osc.stop(now + 0.28);
+        }
+      } catch (e) {}
+    }
+
+    document.addEventListener("click", function(e) {
+      if (e.target.closest("button, .game-card, .chip, .nav-item, .mine-cell")) {
+        playSfx("click");
+      }
+    });
+
+    function initRefSystem() {
+      const inp = document.getElementById("my-ref-code");
+      if (inp) inp.value = "REF" + userTg.id;
+      if (state.refActivated) {
+        const box = document.getElementById("ref-enter-box");
+        if (box) box.innerHTML = '<div style="color:var(--green);font-size:13px;font-weight:700;">✅ Реферальный бонус 67 ⭐ уже получен!</div>';
+      }
+    }
+
+    function copyMyRef() {
+      const code = "REF" + userTg.id;
+      if (navigator.clipboard) navigator.clipboard.writeText(code);
+      showToast("Код " + code + " скопирован! Отправь другу");
+    }
+
+    function activateRefCode() {
+      if (state.refActivated) return showToast("Ты уже активировал реф-код!");
+      const raw = (document.getElementById("friend-ref-input").value || "").trim().toUpperCase();
+      const num = raw.replace("REF", "");
+      if (!num || !/^\d+$/.test(num)) return showToast("Введи корректный код друга!");
+      if (parseInt(num, 10) === userTg.id) return showToast("Нельзя ввести свой собственный код!");
+
+      apiCall({ action: "claim_ref", uid: userTg.id, code: raw }, function(res) {
+        if (res && res.ok === false) {
+          playSfx("lose");
+          return showToast(res.msg || "Ошибка активации кода");
+        }
+        state.refActivated = true;
+        state.balance += 67;
+        saveLocal();
+        playSfx("win");
+        initRefSystem();
+        showToast("🎉 Вы с другом получили по +67 ⭐!");
+      });
+    }
+
+    const QUEST_ROTATION = [
+      [
+        { id: "cow_steps", title: "🐄 Сделай 5 шагов в Корове", target: 5, reward: 25 },
+        { id: "roul_plays", title: "🎡 Сыграй 3 раза в Рулетку", target: 3, reward: 20 },
+        { id: "case_opens", title: "📦 Открой 1 любой кейс", target: 1, reward: 15 }
+      ],
+      [
+        { id: "any_games", title: "🎮 Сыграй 5 раз в любые игры", target: 5, reward: 25 },
+        { id: "bet_sum", title: "💰 Поставь суммарно 150 ⭐", target: 150, reward: 30 },
+        { id: "cow_steps", title: "🐄 Сделай 3 шага в Корове", target: 3, reward: 20 }
+      ],
+      [
+        { id: "wins_cnt", title: "🏆 Одержи 2 победы в играх", target: 2, reward: 30 },
+        { id: "any_games", title: "🎲 Сыграй 4 раза в игры", target: 4, reward: 20 },
+        { id: "case_opens", title: "📦 Открой 1 любой кейс", target: 1, reward: 15 }
+      ]
+    ];
+
+    function getQuestDayInfo() {
+      const dayNumber = Math.floor(Date.now() / 86400000);
+      const cycleIdx = dayNumber % 3;
+      if (!state.questState || state.questState.dayNumber !== dayNumber) {
+        state.questState = { dayNumber: dayNumber, progress: {}, claimed: {} };
+        saveLocal();
+      }
+      return { cycleIdx: cycleIdx, quests: QUEST_ROTATION[cycleIdx] };
+    }
+
+    function addQuestProgress(metric, amount) {
+      getQuestDayInfo();
+      state.questState.progress[metric] = (state.questState.progress[metric] || 0) + (amount || 1);
+      saveLocal();
+      renderDailyQuests();
+    }
+
+    function claimQuest(idx) {
+      const info = getQuestDayInfo();
+      const q = info.quests[idx];
+      if (!q) return;
+      const cur = state.questState.progress[q.id] || 0;
+      if (cur < q.target || state.questState.claimed[idx]) return;
+      state.questState.claimed[idx] = true;
+      state.balance += q.reward;
+      saveLocal();
+      playSfx("win");
+      renderDailyQuests();
+      showToast("🎉 Квест выполнен! +" + q.reward + " ⭐");
+    }
+
+    function renderDailyQuests() {
+      const list = document.getElementById("daily-quests-list");
+      const badge = document.getElementById("quest-day-badge");
+      if (!list) return;
+      const info = getQuestDayInfo();
+      if (badge) badge.textContent = "День " + (info.cycleIdx + 1) + " / 3";
+
+      list.innerHTML = info.quests.map(function(q, idx) {
+        const cur = Math.min(q.target, state.questState.progress[q.id] || 0);
+        const claimed = !!state.questState.claimed[idx];
+        const done = cur >= q.target;
+        let btn = '<span style="font-size:12px;color:var(--muted);font-weight:700;">' + cur + '/' + q.target + '</span>';
+        if (claimed) {
+          btn = '<span style="font-size:12px;color:var(--green);font-weight:800;">✅ Забрано</span>';
+        } else if (done) {
+          btn = '<button class="btn-primary" style="width:auto;margin:0;padding:6px 12px;font-size:12px;background:var(--green);color:#111;" onclick="claimQuest(' + idx + ')">Забрать +' + q.reward + ' ⭐</button>';
+        }
+        return '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);">' +
+          '<div><div style="font-size:13px;font-weight:700;">' + q.title + '</div><div style="font-size:11px;color:var(--gold);">Награда: +' + q.reward + ' ⭐</div></div>' +
+          '<div>' + btn + '</div></div>';
+      }).join("");
+    }
+
+    initRefSystem();
+    renderDailyQuests();
   </script>
 </body>
 </html>
