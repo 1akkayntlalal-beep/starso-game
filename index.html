@@ -764,35 +764,53 @@ document.getElementById("game-status").innerHTML = 'Не угадал (-' + b + 
 }
 }, 650);
 }
-function playRouletteAnim(color) {
-const b = takeBet(); if (!b) return;
-isSpinning = true;
-const strip = document.getElementById("roul-strip");
-const items = ["🔴", "⚫", "🔴", "⚫", "🟢", "🔴", "⚫"];
-let step = 0;
-const tmr = setInterval(function() {
-step++;
-const first = items.shift();
-items.push(first);
-strip.innerHTML = items.slice(0, 5).map(function(x, idx) {
-return idx === 2 ? '' + x + '' : x;
-}).join(" ");
-if (step >= 18) {
-clearInterval(tmr);
-isSpinning = false;
-const center = items[2];
-const out = center === "🔴" ? "red" : (center === "⚫" ? "black" : "zero");
-if (out === color) {
-const p = b * (out === "zero" ? 14 : 2);
-state.balance += p; saveLocal();
-document.getElementById("game-status").innerHTML = '🎉 Выпал ' + center + '! +' + p + ' ⭐';
-showToast("Победа! +" + p + " ⭐");
-} else {
-document.getElementById("game-status").innerHTML = 'Выпал ' + center + ' (-' + b + ' ⭐)';
-}
-}
-}, 95);
-}
+    function playRouletteAnim(color) {
+      const b = takeBet(); if (!b) return;
+      isSpinning = true;
+      const strip = document.getElementById("roul-strip");
+
+      const r = Math.random() * 100;
+      let out = "red";
+      let winEmoji = "🔴";
+      if (r < 48) {
+        out = "red";
+        winEmoji = "🔴";
+      } else if (r < 96) {
+        out = "black";
+        winEmoji = "⚫";
+      } else {
+        out = "zero";
+        winEmoji = "🟢";
+      }
+
+      const pool = ["🔴", "⚫", "🔴", "⚫", "🟢"];
+      let step = 0;
+      const tmr = setInterval(function() {
+        step++;
+        const row = [];
+        for (let i = 0; i < 5; i++) {
+          if (step >= 18 && i === 2) {
+            row.push('<span style="transform:scale(1.25);filter:drop-shadow(0 0 8px #fff);">' + winEmoji + '</span>');
+          } else {
+            row.push(pool[Math.floor(Math.random() * pool.length)]);
+          }
+        }
+        strip.innerHTML = row.join(" ");
+
+        if (step >= 18) {
+          clearInterval(tmr);
+          isSpinning = false;
+          if (out === color) {
+            const p = b * (out === "zero" ? 14 : 2);
+            state.balance += p; saveLocal();
+            document.getElementById("game-status").innerHTML = '<span style="color:var(--green);">🎉 Выпал ' + winEmoji + '! +' + p + ' ⭐</span>';
+            showToast("Победа! +" + p + " ⭐");
+          } else {
+            document.getElementById("game-status").innerHTML = '<span style="color:var(--muted);">Выпал ' + winEmoji + ' (-' + b + ' ⭐)</span>';
+          }
+        }
+      }, 95);
+    }
 
 function startCrash() {
 if (crashTimer) {
