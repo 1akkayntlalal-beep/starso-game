@@ -1440,14 +1440,18 @@ document.getElementById("dot-1").style.background = idx === 1 ? "#fff" : "rgba(2
       let dist = 0;
       const runwayStart = 1480;
 
-      const items = [];
-      for (let x = 260; x < runwayStart - 80; x += 115) {
+            const items = [];
+      for (let x = 230; x < runwayStart - 60; x += 95) {
         const roll = Math.random();
-        const y = 35 + Math.random() * 130;
-        if (roll < 0.36) {
+        // Распределяем по всей высоте, но с акцентом на центр и низ (от 60 до 192), где летит самолёт
+        const y = Math.random() < 0.72
+          ? (115 + Math.random() * 78)   // нижняя и средняя зона (115..193)
+          : (55 + Math.random() * 60);   // верхняя зона (55..115)
+
+        if (roll < 0.38) {
           items.push({ x: x, y: y, type: "drone", hit: false });
-        } else if (roll < 0.56) {
-          const mult = bet >= 200 ? (Math.random() < 0.3 ? 3 : 2) : 2;
+        } else if (roll < 0.58) {
+          const mult = bet >= 200 ? (Math.random() < 0.35 ? 3 : 2) : 2;
           items.push({ x: x, y: y, type: "mult", val: mult, hit: false });
         } else {
           const addMult = +( (0.4 + Math.random() * 0.8) * stakeBonus ).toFixed(1);
