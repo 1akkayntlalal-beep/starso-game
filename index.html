@@ -1262,18 +1262,17 @@ document.getElementById("dot-1").style.background = idx === 1 ? "#fff" : "rgba(2
 
     initRefSystem();
     renderDailyQuests();
-        const PLINKO_SLOTS = [
-      { mult: 16,  color: "#ff2a3c", weight: 1 },
-      { mult: 12,  color: "#ff5263", weight: 2 },
-      { mult: 4,   color: "#f97316", weight: 7 },
-      { mult: 1,   color: "#ffc837", weight: 25 },
-      { mult: 0.5, color: "#38bdf8", weight: 30 },
-      { mult: 1,   color: "#ffc837", weight: 25 },
-      { mult: 2,   color: "#fb923c", weight: 7 },
-      { mult: 8,   color: "#ef4444", weight: 2 },
-      { mult: 15,  color: "#ff2a3c", weight: 1 }
+       const PLINKO_SLOTS = [
+      { mult: 16,  color: "#ff2a3c", weight: 1 },   // 1% (очень редко)
+      { mult: 12,  color: "#ff5263", weight: 3 },   // 1% (очень редко)
+      { mult: 4,   color: "#f97316", weight: 5 },   // 5% (приятный икс)
+      { mult: 1,   color: "#ffc837", weight: 17 },  // 17% (возврат)
+      { mult: 0.5, color: "#38bdf8", weight: 50 },  // 50% (падает чаще всего)
+      { mult: 1,   color: "#ffc837", weight: 17 },  // 17% (возврат)
+      { mult: 2,   color: "#fb923c", weight: 7 },   // 7% (приятный икс)
+      { mult: 8,   color: "#ef4444", weight: 3 },   // 1% (очень редко)
+      { mult: 15,  color: "#ff2a3c", weight: 1 }    // 1% (очень редко)
     ];
-
     function initPlinkoBoard(ballPos) {
       const cvs = document.getElementById("plinkoCanvas");
       if (!cvs) return;
