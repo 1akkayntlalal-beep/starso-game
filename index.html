@@ -186,6 +186,15 @@
         <div class="game-icon"><svg viewBox="0 0 64 64" width="48" height="48"><circle cx="32" cy="14" r="5" fill="#00ffcc"/><circle cx="24" cy="28" r="3" fill="#fff"/><circle cx="40" cy="28" r="3" fill="#fff"/><circle cx="16" cy="42" r="3" fill="#fff"/><circle cx="32" cy="42" r="3" fill="#fff"/><circle cx="48" cy="42" r="3" fill="#fff"/><rect x="10" y="50" width="44" height="8" rx="4" fill="#ffc837"/></svg></div>
         <div class="game-name" data-i18n="g_plinko">Плинко</div>
       </div>
+                <div class="game-card g-reis" onclick="openGame('reis')" style="background: linear-gradient(145deg, #0f172a, #1e3a8a); border-color: #38bdf8;">
+        <div class="game-online"><span class="dot"></span> 142</div>
+        <div class="game-icon">
+          <svg viewBox="0 0 64 64" width="48" height="48">
+            <path d="M8 38 L26 32 L34 14 L40 14 L36 30 L52 26 L56 20 L60 20 L57 29 L61 32 L56 35 L36 37 L40 48 L34 48 L26 38 L10 42 Z" fill="#38bdf8" stroke="#fff" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="game-name">Рейс</div>
+      </div>
       <div class="game-card g-cases" onclick="openScreen('cases')">
         <div class="game-online"><span class="dot"></span> 95</div>
         <div class="game-icon"><svg viewBox="0 0 64 64" width="48" height="48"><rect x="12" y="24" width="40" height="28" rx="6" fill="#f59e0b"/><rect x="10" y="18" width="44" height="8" rx="3" fill="#fef08a"/><rect x="29" y="18" width="6" height="34" fill="#ff2a3c"/></svg></div>
@@ -669,7 +678,7 @@
       crashTimer = null;
       isSpinning = false;
       openScreen("play");
-            const titles = { dice: "🎲 " + t("g_dice"), slots: "🎰 " + t("g_slots"), basket: "🏀 " + t("g_basket"), flip: "🪙 " + t("g_flip"), crash: "🚀 " + t("g_crash"), roulette: "🎡 " + t("g_roulette"), mines: "💣 " + t("g_mines"), cow: "🐄 " + t("g_cow"), plinko: "🟢 " + t("g_plinko") };
+          const titles = { dice: "🎲 " + t("g_dice"), slots: "🎰 " + t("g_slots"), basket: "🏀 " + t("g_basket"), flip: "🪙 " + t("g_flip"), crash: "🚀 " + t("g_crash"), roulette: "🎡 " + t("g_roulette"), mines: "💣 " + t("g_mines"), cow: "🐮 " + t("g_cow"), plinko: "🟢 " + t("g_plinko"), reis: "✈️ Рейс" };
       document.getElementById("play-title").textContent = titles[type] || "Game";
       const area = document.getElementById("play-area");
 
@@ -694,6 +703,19 @@
         setTimeout(initPlinkoBoard, 20);
         return;
       }
+         if (type === "reis") {
+     area.innerHTML =
+       '<div class="box" style="text-align:center; padding:12px;">' +
+         '<canvas id="reisCanvas" width="320" height="240" style="background:linear-gradient(180deg,#0c4a6e 0%,#0284c7 75%,#1e3a8a 100%); border-radius:12px; display:block; margin:0 auto; border:1px solid rgba(56,189,248,0.4);"></canvas>' +
+         '<div id="reis-res" style="margin-top:10px; font-weight:800; font-size:15px; min-height:22px; color:var(--muted);">Готов к вылету!</div>' +
+       '</div>' +
+       '<div class="box">' +
+         betControls +
+         '<button class="btn-primary" id="reis-btn" onclick="playReis()">✈️ Начать рейс</button>' +
+       '</div>';
+     setTimeout(initReisPreview, 20);
+     return;
+   }
       if (type === "slots") {
         area.innerHTML = '<div style="display:flex;justify-content:center;gap:10px;margin:18px 0;"><div id="sl-1" style="background:var(--bg);border:2px solid var(--gold);border-radius:14px;width:68px;height:78px;display:flex;align-items:center;justify-content:center;font-size:38px;">7️⃣</div><div id="sl-2" style="background:var(--bg);border:2px solid var(--gold);border-radius:14px;width:68px;height:78px;display:flex;align-items:center;justify-content:center;font-size:38px;">7️⃣</div><div id="sl-3" style="background:var(--bg);border:2px solid var(--gold);border-radius:14px;width:68px;height:78px;display:flex;align-items:center;justify-content:center;font-size:38px;">7️⃣</div></div><div id="game-status" style="text-align:center;font-weight:800;min-height:22px;margin-bottom:8px;"></div>' + betControls + '<button class="btn-primary" onclick="playSlotsAnim()">Крутить слоты</button>';
       } else if (type === "dice") {
@@ -1375,6 +1397,205 @@ document.getElementById("dot-1").style.background = idx === 1 ? "#fff" : "rgba(2
         }
       }
       anim();
+    }
+        let reisRaf = null;
+
+    function initReisPreview() {
+      const cvs = document.getElementById("reisCanvas");
+      if (!cvs) return;
+      const ctx = cvs.getContext("2d");
+      ctx.clearRect(0, 0, cvs.width, cvs.height);
+      ctx.fillStyle = "#0369a1";
+      ctx.fillRect(0, 205, cvs.width, 35);
+      ctx.fillStyle = "#334155";
+      ctx.fillRect(10, 195, 75, 12);
+      ctx.fillStyle = "#fbbf24";
+      ctx.fillRect(16, 200, 62, 2);
+      ctx.font = "28px sans-serif";
+      ctx.fillText("✈️", 28, 192);
+      ctx.fillStyle = "rgba(255,255,255,0.85)";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Ставь звёзды и запускай рейс!", cvs.width / 2, 100);
+    }
+
+    function playReis() {
+      if (isSpinning) return;
+      const bet = parseInt(document.getElementById("game-bet").value) || 0;
+      if (bet < 10) return showToast("Минимальная ставка — 10 ⭐!");
+      if (state.balance < bet) return showToast("Не хватает звёзд!");
+
+      state.balance -= bet;
+      saveLocal();
+
+      isSpinning = true;
+      const resEl = document.getElementById("reis-res");
+      resEl.style.color = "#38bdf8";
+
+      const stakeBonus = bet >= 500 ? 1.5 : (bet >= 100 ? 1.25 : 1.0);
+      let bank = bet * 0.5;
+      let planeY = bet >= 100 ? 120 : 140;
+      let targetY = planeY;
+      let vy = 0;
+      let dist = 0;
+      const runwayStart = 1480;
+
+      const items = [];
+      for (let x = 260; x < runwayStart - 80; x += 115) {
+        const roll = Math.random();
+        const y = 35 + Math.random() * 130;
+        if (roll < 0.36) {
+          items.push({ x: x, y: y, type: "drone", hit: false });
+        } else if (roll < 0.56) {
+          const mult = bet >= 200 ? (Math.random() < 0.3 ? 3 : 2) : 2;
+          items.push({ x: x, y: y, type: "mult", val: mult, hit: false });
+        } else {
+          const addMult = +( (0.4 + Math.random() * 0.8) * stakeBonus ).toFixed(1);
+          items.push({ x: x, y: y, type: "star", val: addMult, hit: false });
+        }
+      }
+
+      const clouds = [
+        { x: 60, y: 40 }, { x: 180, y: 75 }, { x: 290, y: 30 }, { x: 410, y: 65 }
+      ];
+
+      function step() {
+        const cvs = document.getElementById("reisCanvas");
+        if (!cvs) { isSpinning = false; return; }
+        const ctx = cvs.getContext("2d");
+        const W = cvs.width, H = cvs.height;
+
+        dist += 4.2;
+        const planeX = 65;
+
+        if (dist >= runwayStart) {
+          if (planeY < 194) {
+            targetY = 188;
+          } else {
+            targetY = 215;
+          }
+        } else {
+          targetY += 0.28;
+        }
+
+        vy = (targetY - planeY) * 0.08;
+        planeY += vy;
+
+        items.forEach(function(it) {
+          const screenX = planeX + (it.x - dist);
+          if (!it.hit && Math.abs(screenX - planeX) < 22 && Math.abs(it.y - planeY) < 22) {
+            it.hit = true;
+            if (it.type === "star") {
+              bank += bet * it.val;
+              targetY = Math.max(30, targetY - 26);
+              if (typeof playSfx === "function") playSfx("win");
+            } else if (it.type === "mult") {
+              bank = bank * it.val;
+              targetY = Math.max(28, targetY - 34);
+              if (typeof playSfx === "function") playSfx("win");
+            } else if (it.type === "drone") {
+              bank = Math.floor(bank * 0.5);
+              targetY = Math.min(206, targetY + 42);
+            }
+          }
+        });
+
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = "rgba(255,255,255,0.22)";
+        clouds.forEach(function(c) {
+          c.x -= 1.2;
+          if (c.x < -50) c.x = W + 40;
+          ctx.beginPath();
+          ctx.arc(c.x, c.y, 16, 0, Math.PI * 2);
+          ctx.arc(c.x + 14, c.y - 4, 18, 0, Math.PI * 2);
+          ctx.arc(c.x + 28, c.y, 14, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        ctx.fillStyle = "#0369a1";
+        ctx.fillRect(0, 205, W, 35);
+
+        const startDeckX = planeX - dist - 25;
+        if (startDeckX > -100) {
+          ctx.fillStyle = "#334155";
+          ctx.fillRect(startDeckX, 195, 85, 12);
+        }
+
+        const endDeckX = planeX + (runwayStart - dist);
+        if (endDeckX < W + 50) {
+          ctx.fillStyle = "#1e293b";
+          ctx.fillRect(endDeckX, 195, 260, 14);
+          ctx.fillStyle = "#fbbf24";
+          for (let rx = endDeckX + 10; rx < endDeckX + 245; rx += 28) {
+            ctx.fillRect(rx, 200, 16, 3);
+          }
+          ctx.fillStyle = "#2ee58d";
+          ctx.font = "bold 11px sans-serif";
+          ctx.fillText("ПОСАДКА", endDeckX + 65, 188);
+        }
+
+        ctx.textAlign = "center";
+        items.forEach(function(it) {
+          if (it.hit) return;
+          const sx = planeX + (it.x - dist);
+          if (sx < -30 || sx > W + 30) return;
+          if (it.type === "star") {
+            ctx.font = "18px sans-serif";
+            ctx.fillText("⭐", sx, it.y + 6);
+            ctx.fillStyle = "#fef08a";
+            ctx.font = "bold 10px sans-serif";
+            ctx.fillText("+" + it.val + "x", sx, it.y - 10);
+          } else if (it.type === "mult") {
+            ctx.fillStyle = "#2ee58d";
+            ctx.beginPath();
+            ctx.arc(sx, it.y, 13, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "#052e16";
+            ctx.font = "bold 11px sans-serif";
+            ctx.fillText("x" + it.val, sx, it.y + 4);
+          } else if (it.type === "drone") {
+            ctx.font = "20px sans-serif";
+            ctx.fillText("🛸", sx, it.y + 6);
+            ctx.fillStyle = "#fca5a5";
+            ctx.font = "bold 9px sans-serif";
+            ctx.fillText("-50%", sx, it.y - 11);
+          }
+        });
+
+        ctx.save();
+        ctx.translate(planeX, planeY);
+        ctx.rotate(Math.max(-0.35, Math.min(0.45, vy * 0.08)));
+        ctx.font = "26px sans-serif";
+        ctx.fillText("✈️", 0, 8);
+        ctx.restore();
+
+        const curWin = Math.floor(bank);
+        const curMult = (curWin / bet).toFixed(2);
+        resEl.innerHTML = 'В полёте: <span style="color:var(--gold)">' + curWin + ' ⭐</span> (' + curMult + 'x)';
+
+        if (planeY >= 206 && dist < runwayStart + 10) {
+          ctx.font = "30px sans-serif";
+          ctx.fillText("💥", planeX, 205);
+          resEl.innerHTML = '<span style="color:var(--red)">💥 Самолёт сбит беспилотниками! Рейс сорван.</span>';
+          isSpinning = false;
+          return;
+        }
+
+        if (dist >= runwayStart + 140) {
+          const finalPayout = Math.max(0, Math.floor(bank));
+          state.balance += finalPayout;
+          saveLocal();
+          if (finalPayout > 0 && typeof playSfx === "function") playSfx("win");
+          resEl.innerHTML = '🛬 Посадка успешна! Выигрыш: <span style="color:var(--green)">+' + finalPayout + ' ⭐</span> (' + (finalPayout / bet).toFixed(2) + 'x)';
+          if (finalPayout >= bet * 2) showToast("✈️ Успешный рейс! +" + finalPayout + " ⭐");
+          isSpinning = false;
+          return;
+        }
+
+        reisRaf = requestAnimationFrame(step);
+      }
+
+      reisRaf = requestAnimationFrame(step);
     }
   </script>
 </body>
