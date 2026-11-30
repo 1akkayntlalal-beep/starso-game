@@ -68,6 +68,7 @@
     .mine-cell.safe { background: rgba(46,229,141,0.18); border-color: var(--green); }
     .mine-cell.boom { background: rgba(255,42,60,0.25); border-color: var(--red); }
         .g-cow { background: linear-gradient(135deg, #15803d, #0f291e); }
+    .g-plinko { background: linear-gradient(135deg, #0891b2, #164e63); }
     .road-wrap { background: #181a20; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 10px; margin: 12px 0; overflow: hidden; }
     .road-lanes { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
     .road-lane { min-width: 58px; height: 150px; background: #262932; border-radius: 10px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 8px 4px; border-left: 2px dashed rgba(255,255,255,0.18); border-right: 2px dashed rgba(255,255,255,0.18); overflow: hidden; }
@@ -180,6 +181,11 @@
         <div class="game-icon"><svg viewBox="0 0 64 64" width="48" height="48"><circle cx="32" cy="32" r="22" fill="#fff"/><ellipse cx="32" cy="38" rx="14" ry="10" fill="#fbcfe8"/><circle cx="25" cy="26" r="3" fill="#111"/><circle cx="39" cy="26" r="3" fill="#111"/><circle cx="27" cy="38" r="2.2" fill="#9d174d"/><circle cx="37" cy="38" r="2.2" fill="#9d174d"/></svg></div>
         <div class="game-name" data-i18n="g_cow">Корова</div>
       </div> 
+                <div class="game-card g-plinko" onclick="openGame('plinko')">
+        <div class="game-online"><span class="dot"></span> 51</div>
+        <div class="game-icon"><svg viewBox="0 0 64 64" width="48" height="48"><circle cx="32" cy="14" r="5" fill="#00ffcc"/><circle cx="24" cy="28" r="3" fill="#fff"/><circle cx="40" cy="28" r="3" fill="#fff"/><circle cx="16" cy="42" r="3" fill="#fff"/><circle cx="32" cy="42" r="3" fill="#fff"/><circle cx="48" cy="42" r="3" fill="#fff"/><rect x="10" y="50" width="44" height="8" rx="4" fill="#ffc837"/></svg></div>
+        <div class="game-name" data-i18n="g_plinko">Плинко</div>
+      </div>
       <div class="game-card g-cases" onclick="openScreen('cases')">
         <div class="game-online"><span class="dot"></span> 95</div>
         <div class="game-icon"><svg viewBox="0 0 64 64" width="48" height="48"><rect x="12" y="24" width="40" height="28" rx="6" fill="#f59e0b"/><rect x="10" y="18" width="44" height="8" rx="3" fill="#fef08a"/><rect x="29" y="18" width="6" height="34" fill="#ff2a3c"/></svg></div>
@@ -335,7 +341,7 @@
       ru: {
         topup: "Пополнить", one_time: "Разовая акция", games_title: "Игры",
         g_dice: "Кубик", g_slots: "Слоты", g_basket: "Баскетбол", g_flip: "Монетка",
-        g_crash: "Краш", g_roulette: "Рулетка", g_mines: "Мины", g_cases: "Кейсы",g_cow: "Корова",
+        g_crash: "Краш", g_roulette: "Рулетка", g_mines: "Мины", g_cases: "Кейсы", g_cow: "Корова", g_plinko: "Плинко",
         back: "← Назад", nav_games: "Игры", nav_cases: "Кейсы", nav_bonus: "Бонусы",
         free_badge: "Бесплатно", daily_title: "Ежедневный бонус",
         daily_desc: "Забирай бесплатные звёзды каждые 24 часа!", claim_btn: "Забрать бонус",
@@ -351,7 +357,7 @@
       en: {
         topup: "Deposit", one_time: "One-time offer", games_title: "Games",
         g_dice: "Dice", g_slots: "Slots", g_basket: "Basketball", g_flip: "Coinflip",
-        g_crash: "Crash", g_roulette: "Roulette", g_mines: "Mines", g_cases: "Cases",g_cow: "Cow Road",
+        g_crash: "Crash", g_roulette: "Roulette", g_mines: "Mines", g_cases: "Cases", g_cow: "Cow Road", g_plinko: "Plinko",
         back: "← Back", nav_games: "Games", nav_cases: "Cases", nav_bonus: "Bonuses",
         free_badge: "Free", daily_title: "Daily Bonus",
         daily_desc: "Claim free stars every 24 hours!", claim_btn: "Claim Bonus",
@@ -663,7 +669,7 @@
       crashTimer = null;
       isSpinning = false;
       openScreen("play");
-      const titles = { dice: "🎲 " + t("g_dice"), slots: "🎰 " + t("g_slots"), basket: "🏀 " + t("g_basket"), flip: "🪙 " + t("g_flip"), crash: "🚀 " + t("g_crash"), roulette: "🎡 " + t("g_roulette"), mines: "💣 " + t("g_mines"), cow: "🐄 " + t("g_cow")
+            const titles = { dice: "🎲 " + t("g_dice"), slots: "🎰 " + t("g_slots"), basket: "🏀 " + t("g_basket"), flip: "🪙 " + t("g_flip"), crash: "🚀 " + t("g_crash"), roulette: "🎡 " + t("g_roulette"), mines: "💣 " + t("g_mines"), cow: "🐄 " + t("g_cow"), plinko: "🟢 " + t("g_plinko") };
  };
       document.getElementById("play-title").textContent = titles[type] || "Game";
       const area = document.getElementById("play-area");
@@ -676,7 +682,19 @@
           '<div class="chip" onclick="document.getElementById(\'game-bet\').value=100">100 ⭐</div>' +
           '<div class="chip" onclick="document.getElementById(\'game-bet\').value=500">500 ⭐</div>' +
         '</div>';
-
+      if (type === "plinko") {
+        area.innerHTML =
+          '<div class="box" style="text-align:center; padding:12px;">' +
+            '<canvas id="plinkoCanvas" width="320" height="270" style="background:#131418; border-radius:12px; display:block; margin:0 auto; max-width:100%;"></canvas>' +
+            '<div id="plinko-res" style="margin-top:10px; font-weight:800; font-size:15px; min-height:22px; color:var(--muted);">Бросай шарик и лови до 16x!</div>' +
+          '</div>' +
+          '<div class="box">' +
+            betControls +
+            '<button class="btn-primary" id="plinko-btn" onclick="playPlinko()">🟢 Бросить шарик</button>' +
+          '</div>';
+        setTimeout(initPlinkoBoard, 20);
+        return;
+      }
       if (type === "slots") {
         area.innerHTML = '<div style="display:flex;justify-content:center;gap:10px;margin:18px 0;"><div id="sl-1" style="background:var(--bg);border:2px solid var(--gold);border-radius:14px;width:68px;height:78px;display:flex;align-items:center;justify-content:center;font-size:38px;">7️⃣</div><div id="sl-2" style="background:var(--bg);border:2px solid var(--gold);border-radius:14px;width:68px;height:78px;display:flex;align-items:center;justify-content:center;font-size:38px;">7️⃣</div><div id="sl-3" style="background:var(--bg);border:2px solid var(--gold);border-radius:14px;width:68px;height:78px;display:flex;align-items:center;justify-content:center;font-size:38px;">7️⃣</div></div><div id="game-status" style="text-align:center;font-weight:800;min-height:22px;margin-bottom:8px;"></div>' + betControls + '<button class="btn-primary" onclick="playSlotsAnim()">Крутить слоты</button>';
       } else if (type === "dice") {
@@ -1245,6 +1263,121 @@ document.getElementById("dot-1").style.background = idx === 1 ? "#fff" : "rgba(2
 
     initRefSystem();
     renderDailyQuests();
+        const PLINKO_SLOTS = [
+      { mult: 16,  color: "#ff2a3c", weight: 1 },
+      { mult: 12,  color: "#ff5263", weight: 2 },
+      { mult: 4,   color: "#f97316", weight: 7 },
+      { mult: 1,   color: "#ffc837", weight: 25 },
+      { mult: 0.5, color: "#38bdf8", weight: 30 },
+      { mult: 1,   color: "#ffc837", weight: 25 },
+      { mult: 2,   color: "#fb923c", weight: 7 },
+      { mult: 8,   color: "#ef4444", weight: 2 },
+      { mult: 15,  color: "#ff2a3c", weight: 1 }
+    ];
+
+    function initPlinkoBoard(ballPos) {
+      const cvs = document.getElementById("plinkoCanvas");
+      if (!cvs) return;
+      const ctx = cvs.getContext("2d");
+      ctx.clearRect(0, 0, cvs.width, cvs.height);
+
+      const rows = 8, startY = 28, rowSpace = 25, colSpace = 32;
+      ctx.fillStyle = "#ffffff";
+      for (let r = 0; r < rows; r++) {
+        const count = r + 3;
+        const w = (count - 1) * colSpace;
+        const sx = (cvs.width - w) / 2;
+        for (let c = 0; c < count; c++) {
+          ctx.beginPath();
+          ctx.arc(sx + c * colSpace, startY + r * rowSpace, 3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      const slotW = 32;
+      const totalW = PLINKO_SLOTS.length * slotW;
+      const startX = (cvs.width - totalW) / 2;
+      const slotsY = startY + rows * rowSpace + 6;
+
+      PLINKO_SLOTS.forEach(function(s, i) {
+        const x = startX + i * slotW;
+        ctx.fillStyle = s.color;
+        ctx.beginPath();
+        ctx.roundRect(x + 2, slotsY, slotW - 4, 24, 5);
+        ctx.fill();
+
+        ctx.fillStyle = "#111";
+        ctx.font = "bold 11px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(s.mult + "x", x + slotW / 2, slotsY + 16);
+      });
+
+      if (ballPos) {
+        ctx.fillStyle = "#2ee58d";
+        ctx.shadowColor = "#2ee58d";
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        ctx.arc(ballPos.x, ballPos.y, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+    }
+
+    function playPlinko() {
+      if (isSpinning) return;
+      const bet = parseInt(document.getElementById("game-bet").value) || 0;
+      if (bet < 10) return showToast("Минимальная ставка — 10 ⭐!");
+      if (state.balance < bet) return showToast("Не хватает звёзд!");
+
+      state.balance -= bet;
+      saveLocal();
+
+      isSpinning = true;
+      const resEl = document.getElementById("plinko-res");
+      resEl.style.color = "var(--muted)";
+      resEl.textContent = "Шарик летит...";
+
+      const totalWeight = PLINKO_SLOTS.reduce(function(acc, s) { return acc + s.weight; }, 0);
+      let rnd = Math.random() * totalWeight;
+      let targetIdx = 4;
+      for (let i = 0; i < PLINKO_SLOTS.length; i++) {
+        if (rnd < PLINKO_SLOTS[i].weight) { targetIdx = i; break; }
+        rnd -= PLINKO_SLOTS[i].weight;
+      }
+
+      const rows = 8, rowSpace = 25, colSpace = 32;
+      let moves = Array(rows).fill(0);
+      for (let i = 0; i < targetIdx; i++) moves[i] = 1;
+      moves.sort(function() { return Math.random() - 0.5; });
+
+      const cvs = document.getElementById("plinkoCanvas");
+      let cx = cvs.width / 2, cy = 12, step = 0, sub = 0;
+      const frames = 10;
+
+      function anim() {
+        if (!document.getElementById("plinkoCanvas")) { isSpinning = false; return; }
+        if (step < rows) {
+          const dir = moves[step] === 1 ? 1 : -1;
+          cx += (dir * (colSpace / 2)) / frames;
+          cy += rowSpace / frames;
+          sub++;
+          if (sub >= frames) { sub = 0; step++; }
+          initPlinkoBoard({ x: cx, y: cy });
+          requestAnimationFrame(anim);
+        } else {
+          const won = PLINKO_SLOTS[targetIdx];
+          const payout = Math.floor(bet * won.mult);
+          state.balance += payout;
+          saveLocal();
+          if (won.mult >= 1 && typeof playSfx === "function") playSfx("win");
+
+          resEl.innerHTML = 'Выпало <span style="color:' + won.color + '">' + won.mult + 'x</span>! Выигрыш: <span style="color:var(--green)">' + payout + ' ⭐</span>';
+          if (won.mult >= 4) showToast("🔥 Занос в Плинко! " + won.mult + "x (+" + payout + " ⭐)");
+          isSpinning = false;
+        }
+      }
+      anim();
+    }
   </script>
 </body>
 </html>
