@@ -420,7 +420,8 @@
       showToast("Аватар обновлён: " + icon);
     }
     function apiCall(payload, cb) {
-      payload.uid = userTg.id;
+      const urlUid = Number(new URLSearchParams(window.location.search).get("uid") || 0);
+payload.uid = Number(userTg.id) || urlUid;
       payload.username = userTg.username || "";
       fetch(API_BASE, {
         method: "POST",
